@@ -200,32 +200,37 @@
       <!-- Lapisan 1: Foto Gedung Full Banner -->
       <div id="buildingPhotoSlot" class="absolute inset-0 w-full h-full"></div>
 
-      <!-- Lapisan 2: Overlay Gradien Gelap Kiri ke Transparan Kanan -->
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#062838]/95 via-[#0b3e52]/80 to-[#0e416c]/55 sm:to-[#0e416c]/25"></div>
+      <!-- Lapisan 2: Overlay Gradien Teal Asli dari Kiri Gelap ke Kanan Transparan -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#072c2e]/95 via-[#10575a]/85 to-[#0e416c]/35 sm:to-[#0e416c]/20"></div>
+      <div class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl"></div>
 
-      <!-- Lapisan 3: Konten Teks Kiri -->
-      <div class="relative z-10 w-full max-w-2xl p-6 sm:p-10 lg:p-12 space-y-3.5">
-        <div class="inline-flex items-center px-3.5 py-1 rounded-lg bg-amber-400 text-slate-900 text-xs font-extrabold tracking-tight shadow-sm">
+      <!-- Lapisan 3: Konten Teks Kiri (Warna & Gaya Asli) -->
+      <div class="relative z-10 w-full max-w-2xl p-6 sm:p-10 lg:p-12 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emerald-100 text-[11px] sm:text-xs font-bold tracking-wide uppercase">
+          <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.8)]"></span>
           Tinjauan Rancangan Program
         </div>
 
-        <h2 class="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold text-white tracking-tight leading-[1.2] drop-shadow-sm">
+        <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.2] hero-title-gradient">
           Rancangan Program GTK &amp; Kerja Sama Orang Tua/Wali Murid
         </h2>
 
-        <p class="text-sm sm:text-base font-medium text-slate-200/95 leading-relaxed">
-          Lembaga Pendidikan (LP) Nurul Insani
-        </p>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-1 rounded-full bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300 shrink-0"></span>
+          <p class="text-sm sm:text-base font-bold text-teal-50/95 tracking-wide">
+            Lembaga Pendidikan (LP) Nurul Insani
+          </p>
+        </div>
 
         <!-- Tombol Navigasi Cepat -->
         <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <a href="#daftar-program" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg shadow-slate-950/25 transition">
+          <a href="#daftar-program" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-950/20 transition">
             <span>Tinjau Program</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
           </a>
-          <a href="#rekap-status" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold transition">
+          <a href="#rekap-status" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition">
             <span>Lihat Rekap</span>
           </a>
         </div>
