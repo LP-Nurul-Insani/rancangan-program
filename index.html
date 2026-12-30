@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengajuan Rancangan Program — GTK &amp; Kerja Sama Orang Tua</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef7f7',
+              100: '#d5ecec',
+              200: '#aed9d9',
+              500: '#1b8282',
+              600: '#156868',
+              700: '#115454',
+              800: '#0d4040',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- SheetJS (Excel Export) & jsPDF (PDF Export) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Highlight animasi saat lompat dari notifikasi */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(21, 104, 104, 0.45); background-color: #eef7f7; }
+      70% { box-shadow: 0 0 0 10px rgba(21, 104, 104, 0); background-color: #eef7f7; }
+      100% { box-shadow: 0 0 0 0 rgba(21, 104, 104, 0); background-color: #ffffff; }
+    }
+    .card-highlight {
+      animation: pulseRing 2.2s ease-out;
+      border-color: #156868 !important;
+    }
+
+    /* Slide-in Toast */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Rancangan Program</h1>
+            <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+              <span id="syncText">Menghubungkan...</span>
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Program GTK &amp; Kerja Sama Orang Tua/Wali Murid</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Export Dropdown / Buttons -->
+        <button id="btnExportExcel" title="Unduh Rekap Excel (.xlsx)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition">
+          <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Excel
+        </button>
+        <button id="btnExportPdf" title="Unduh Rekap PDF (A4)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition">
+          <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          PDF
+        </button>
+
+        <!-- Bell Notification Button -->
+        <button id="btnBell" aria-label="Notifikasi Aktivitas" class="relative w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700 transition shadow-xs">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+          <span id="bellBadge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Mobile Export Row -->
+    <div class="flex sm:hidden items-center gap-2">
+      <button id="btnExportExcelMobile" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 shadow-xs">
+        <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        Ekspor Excel
+      </button>
+      <button id="btnExportPdfMobile" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 shadow-xs">
+        <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+        Ekspor PDF
+      </button>
+    </div>
+
+    <!-- Summary Dashboard Cards -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800">Ringkasan Status Pengajuan</h2>
+          <p class="text-xs text-slate-500">Pilih satu tindakan pada setiap program. Perubahan tersinkron otomatis ke semua perangkat.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-xl w-fit">
+          <span>Progres Respon:</span>
+          <span id="progressText" class="font-bold">0 / 63 (0%)</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+        <div id="barApproved" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        <div id="barPending" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
+        <div id="barRejected" class="h-full bg-rose-500 transition-all duration-500" style="width: 0%"></div>
+      </div>
+
+      <!-- Metric Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button data-quick-status="Disetujui" class="text-left p-3 rounded-xl border border-emerald-200/70 bg-emerald-50/50 hover:bg-emerald-50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-emerald-700">Disetujui</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          </div>
+          <p id="statApproved" class="text-2xl font-extrabold text-emerald-900 mt-1">0</p>
+        </button>
+
+        <button data-quick-status="Ditangguhkan" class="text-left p-3 rounded-xl border border-amber-200/70 bg-amber-50/50 hover:bg-amber-50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-amber-700">Ditangguhkan</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          </div>
+          <p id="statDeferred" class="text-2xl font-extrabold text-amber-900 mt-1">0</p>
+        </button>
+
+        <button data-quick-status="Ditolak" class="text-left p-3 rounded-xl border border-rose-200/70 bg-rose-50/50 hover:bg-rose-50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-rose-700">Ditolak</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          </div>
+          <p id="statRejected" class="text-2xl font-extrabold text-rose-900 mt-1">0</p>
+        </button>
+
+        <button data-quick-status="Belum Direspon" class="text-left p-3 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100/80 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-600">Belum Direspon</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+          </div>
+          <p id="statUnanswered" class="text-2xl font-extrabold text-slate-800 mt-1">63</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Controls: Category Tabs, Search & Status Filter -->
+    <section class="space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Category Tabs -->
+        <div class="inline-flex p-1 bg-slate-200/70 rounded-xl w-full md:w-auto overflow-x-auto">
+          <button data-cat="ALL" class="cat-tab flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap bg-white text-brand-700 shadow-xs">
+            Semua (63)
+          </button>
+          <button data-cat="GTK" class="cat-tab flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900">
+            A. Program GTK (48)
+          </button>
+          <button data-cat="OT" class="cat-tab flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900">
+            B. Kerja Sama Orang Tua (15)
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative flex-1 md:max-w-xs">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="Cari nama program, kode, catatan..." class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition" />
+          <button id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Filter Pills & Collapse Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="statusFilterBar">
+          <button data-status="ALL" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition">Semua Status</button>
+          <button data-status="Belum Direspon" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Belum Direspon</button>
+          <button data-status="Disetujui" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Disetujui</button>
+          <button data-status="Ditangguhkan" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Ditangguhkan</button>
+          <button data-status="Ditolak" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Ditolak</button>
+        </div>
+
+        <button id="btnToggleAll" class="text-xs font-semibold text-brand-700 hover:text-brand-800 px-2.5 py-1.5 rounded-lg hover:bg-brand-50 transition">
+          Tutup Semua Klaster
+        </button>
+      </div>
+    </section>
+
+    <!-- Program List Container -->
+    <section id="programContainer" class="space-y-4 pb-10">
+      <!-- Rendered dynamically via JS -->
+    </section>
+  </main>
+
+  <!-- ===================== NOTIFICATION DRAWER (Threads/IG Style) ===================== -->
+  <div id="notifBackdrop" class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="notifDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          Notifikasi Aktivitas
+          <span id="drawerUnreadChip" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 baru</span>
+        </h2>
+        <p class="text-[11px] text-slate-500">Pembaruan respon secara real-time di semua perangkat</p>
+      </div>
+      <button id="btnCloseNotif" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="px-5 py-2.5 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between">
+      <div class="inline-flex gap-1">
+        <button data-nfilter="ALL" class="nfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-800 shadow-xs border border-slate-200/70">Semua</button>
+        <button data-nfilter="UNREAD" class="nfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800">Belum Dibaca</button>
+      </div>
+      <button id="btnMarkAllRead" class="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline">
+        Tandai semua dibaca
+      </button>
+    </div>
+
+    <div id="notifList" class="flex-1 overflow-y-auto divide-y divide-slate-100">
+      <!-- Rendered dynamically -->
+    </div>
+  </aside>
+
+  <!-- ===================== HISTORY MODAL ===================== -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
+        <div>
+          <span id="historyCode" class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-brand-50 text-brand-700 mb-1"></span>
+          <h3 id="historyTitle" class="text-sm sm:text-base font-bold text-slate-900 leading-snug"></h3>
+          <p id="historySubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="btnCloseHistory" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="historyBody" class="p-5 overflow-y-auto space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2.5 sm:w-96 pointer-events-none"></div>
+
+  <!-- ===================== APP SCRIPT (FIREBASE MODULE) ===================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      limit,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. KONFIGURASI FIREBASE ANDA
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDB_gr02AWttiPIWSjj6m3SQcPxT_WmGJ4",
+      authDomain: "rancangan-program-web.firebaseapp.com",
+      projectId: "rancangan-program-web",
+      storageBucket: "rancangan-program-web.firebasestorage.app",
+      messagingSenderId: "890472957268",
+      appId: "1:890472957268:web:80f3c99580e1722e0eb4c1",
+      measurementId: "G-PKTZF9WEKS"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // =========================================================================
+    // 2. MASTER DATA: 63 UNIT PROGRAM (SESUAI DOKUMEN PDF)
+    // =========================================================================
+    const PROGRAMS = [
+      // --- A. PROGRAM GTK (48 Program) ---
+      { id: "GTK-1",   cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C1",  clusterName: "1. Sistem Penerimaan Murid Baru (SPMB)", subGroup: "", name: "Sistem Penerimaan Murid Baru (SPMB)" },
+      { id: "GTK-2",   cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C2",  clusterName: "2. Pendampingan Program Kejar/Lomba/Olimpiade", subGroup: "", name: "Pendampingan Program Kejar/Lomba/Olimpiade" },
+
+      { id: "GTK-3a",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C3",  clusterName: "3. Penguatan Identitas Lembaga", subGroup: "", name: "Foto Anak dan GTK" },
+      { id: "GTK-3b",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C3",  clusterName: "3. Penguatan Identitas Lembaga", subGroup: "", name: "Pengadaan Seragam GTK" },
+
+      { id: "GTK-4a1", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C4",  clusterName: "4. Penilaian", subGroup: "a. Penilaian Madrasah", name: "Akreditasi Madrasah" },
+      { id: "GTK-4a2", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C4",  clusterName: "4. Penilaian", subGroup: "a. Penilaian Madrasah", name: "Penilaian Kinerja Kepala Madrasah (PKKM)" },
+      { id: "GTK-4a3", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C4",  clusterName: "4. Penilaian", subGroup: "a. Penilaian Madrasah", name: "Uji Publik Kurikulum" },
+      { id: "GTK-4b1", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C4",  clusterName: "4. Penilaian", subGroup: "b. Penilaian GTK", name: "Supervisi GTK" },
+      { id: "GTK-4b2", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C4",  clusterName: "4. Penilaian", subGroup: "b. Penilaian GTK", name: "Coaching dan Pendampingan GTK" },
+      { id: "GTK-4b3", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C4",  clusterName: "4. Penilaian", subGroup: "b. Penilaian GTK", name: "Asesmen Kompetensi Guru dan Tenaga Kependidikan (AKGTK)" },
+
+      { id: "GTK-5a",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Rapat Rutin" },
+      { id: "GTK-5b",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Ziarah Rutin" },
+      { id: "GTK-5c",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Pengajian Rutin dan Majelis Salawat" },
+      { id: "GTK-5d",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Muqodaman/Tadarus Rutin" },
+      { id: "GTK-5e",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Tarhib Ramadan GTK" },
+      { id: "GTK-5f",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Buka Puasa Bersama GTK" },
+      { id: "GTK-5g",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Olahraga Rutin" },
+      { id: "GTK-5h",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Medical Check Up GTK" },
+      { id: "GTK-5i",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Kegiatan Silaturahmi GTK" },
+      { id: "GTK-5j",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Outbound/Rekreasi" },
+      { id: "GTK-5k",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C5",  clusterName: "5. Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Rapat Kerja (Raker) GTK" },
+
+      { id: "GTK-6a",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C6",  clusterName: "6. Rekrutmen Pegawai", subGroup: "", name: "Rekrutmen GTK Tetap" },
+      { id: "GTK-6b",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C6",  clusterName: "6. Rekrutmen Pegawai", subGroup: "", name: "Rekrutmen GTK Pengganti" },
+
+      { id: "GTK-7a",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C7",  clusterName: "7. Apresiasi dan Semarak GTK", subGroup: "", name: "Peringatan Hari Guru Nasional - Pekan Apresiasi GTK" },
+      { id: "GTK-7b",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C7",  clusterName: "7. Apresiasi dan Semarak GTK", subGroup: "", name: "Peringatan Hari Kemerdekaan" },
+      { id: "GTK-7c",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C7",  clusterName: "7. Apresiasi dan Semarak GTK", subGroup: "", name: "Pembagian Parsel Lebaran" },
+
+      { id: "GTK-8a",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C8",  clusterName: "8. Pengembangan Manajemen Madrasah", subGroup: "", name: "Penyusunan RKT/RKM/RKAM" },
+      { id: "GTK-8b",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C8",  clusterName: "8. Pengembangan Manajemen Madrasah", subGroup: "", name: "Evaluasi Visi-Misi" },
+      { id: "GTK-8c",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C8",  clusterName: "8. Pengembangan Manajemen Madrasah", subGroup: "", name: "Sosialisasi Visi-Misi" },
+      { id: "GTK-8d",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C8",  clusterName: "8. Pengembangan Manajemen Madrasah", subGroup: "", name: "Rapat Evaluasi Program Triwulan" },
+
+      { id: "GTK-9a1", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "a. Pelatihan Wajib", name: "Pelatihan Pengembangan Entrepreneur School" },
+      { id: "GTK-9a2", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "a. Pelatihan Wajib", name: "Pelatihan Pertolongan Pertama pada Kecelakaan (P3K) dan Kebencanaan" },
+      { id: "GTK-9a3", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "a. Pelatihan Wajib", name: "Pelatihan Disiplin Positif dan Madrasah Ramah Anak" },
+      { id: "GTK-9a4", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "a. Pelatihan Wajib", name: "Pelatihan Anti Perundungan dan Kekerasan Seksual" },
+      { id: "GTK-9a5", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "a. Pelatihan Wajib", name: "Pelatihan Tahsin" },
+      { id: "GTK-9b",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Educator Revolution Training (ERT)" },
+      { id: "GTK-9c",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Educator Upgrading Training (EUT)" },
+      { id: "GTK-9d",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "In House Training (IHT), Lokakarya, dan Focus Group Discussion (FGD)" },
+      { id: "GTK-9e",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Berbagi Praktik Baik" },
+      { id: "GTK-9f",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Pelatihan Eksternal" },
+      { id: "GTK-9g",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Pelatihan Mandiri" },
+      { id: "GTK-9h",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Kelompok Kerja Kepala Madrasah Ibtidaiyah (KKMI)" },
+      { id: "GTK-9i",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Kelompok Kerja Kepala Sekolah (K3S)" },
+      { id: "GTK-9j",  cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C9",  clusterName: "9. Pelatihan", subGroup: "Pelatihan & Forum Pengembangan (b–j)", name: "Kelompok Kerja Guru (KKG)" },
+
+      { id: "GTK-10a", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C10", clusterName: "10. Lomba", subGroup: "", name: "Lomba Inspirasi Best Practice Guru" },
+      { id: "GTK-10b", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C10", clusterName: "10. Lomba", subGroup: "", name: "Lomba Inovasi Media Pembelajaran" },
+      { id: "GTK-10c", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C10", clusterName: "10. Lomba", subGroup: "", name: "Lomba Kreasi Video Aksi Nyata" },
+      { id: "GTK-10d", cat: "GTK", catLabel: "A. Program GTK", clusterId: "GTK-C10", clusterName: "10. Lomba", subGroup: "", name: "Lomba Mandiri dan Lainnya" },
+
+      // --- B. PROGRAM KERJA SAMA ORANG TUA/WALI MURID (15 Program) ---
+      { id: "OT-1a", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C1", clusterName: "1. Komunikasi dan Edukasi Orang Tua", subGroup: "", name: "Parents' Meeting" },
+      { id: "OT-1b", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C1", clusterName: "1. Komunikasi dan Edukasi Orang Tua", subGroup: "", name: "Seminar Parenting" },
+
+      { id: "OT-2a", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C2", clusterName: "2. Layanan Informasi dan Konsultasi", subGroup: "", name: "Pengambilan Rapor" },
+      { id: "OT-2b", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C2", clusterName: "2. Layanan Informasi dan Konsultasi", subGroup: "", name: "Pengambilan Hasil Tes Psikologi" },
+      { id: "OT-2c", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C2", clusterName: "2. Layanan Informasi dan Konsultasi", subGroup: "", name: "Konsultasi" },
+
+      { id: "OT-3a", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C3", clusterName: "3. Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Medical Check Up Orang Tua" },
+      { id: "OT-3b", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C3", clusterName: "3. Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Pengajian Rutin" },
+      { id: "OT-3c", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C3", clusterName: "3. Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Tadarus" },
+      { id: "OT-3d", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C3", clusterName: "3. Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Olahraga Bersama" },
+      { id: "OT-3e", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C3", clusterName: "3. Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Orang Tua Mengajar" },
+      { id: "OT-3f", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C3", clusterName: "3. Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Puncak Acara Semarak Ramadan Insani (Seri)" },
+
+      { id: "OT-4a", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C4", clusterName: "4. Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Pembentukan Komite" },
+      { id: "OT-4b", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C4", clusterName: "4. Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Pengisian Survei Kepuasan" },
+      { id: "OT-4c", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C4", clusterName: "4. Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Evaluasi Visi-Misi" },
+      { id: "OT-4d", cat: "OT", catLabel: "B. Kerja Sama Orang Tua", clusterId: "OT-C4", clusterName: "4. Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Sosialisasi Visi-Misi" }
+    ];
+
+    const PROGRAM_MAP = new Map(PROGRAMS.map(p => [p.id, p]));
+
+    // =========================================================================
+    // 3. STATE APLIKASI & PENYIMPANAN LOKAL PER PERANGKAT
+    // =========================================================================
+    const CLIENT_ID = localStorage.getItem("rp_client_id") || (() => {
+      const id = "dev_" + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
+      localStorage.setItem("rp_client_id", id);
+      return id;
+    })();
+
+    const state = {
+      responses: {},            // { [programId]: { status, note, updatedAtMs, revisionCount, history: [] } }
+      notifications: [],        // Array of notif docs from Firestore
+      readIds: new Set(JSON.parse(localStorage.getItem("rp_read_notif_ids") || "[]")),
+      activeCat: "ALL",
+      activeStatus: "ALL",
+      searchQuery: "",
+      notifFilter: "ALL",
+      collapsedClusters: new Set(),
+      drafts: new Map(),        // { programId => { status, note } } saat user sedang mengetik
+      savingIds: new Set(),
+      initialNotifLoaded: false
+    };
+
+    function persistReadIds() {
+      // Simpan maks 200 ID terakhir agar localStorage tetap ringan
+      const arr = Array.from(state.readIds).slice(-200);
+      localStorage.setItem("rp_read_notif_ids", JSON.stringify(arr));
+    }
+
+    // =========================================================================
+    // 4. UTILITAS FORMAT TEKS & WAKTU RELATIF
+    // =========================================================================
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatRelativeTime(ms) {
+      if (!ms) return "Baru saja";
+      const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+      if (diffSec < 45) return "Baru saja";
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} menit yang lalu`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `${diffHour} jam yang lalu`;
+      const diffDay = Math.floor(diffHour / 24);
+      if (diffDay === 1) return "Kemarin";
+      if (diffDay < 7) return `${diffDay} hari yang lalu`;
+      return formatFullDateTime(ms);
+    }
+
+    function formatFullDateTime(ms) {
+      if (!ms) return "-";
+      const d = new Date(ms);
+      return d.toLocaleDateString("id-ID", {
+        day: "numeric", month: "short", year: "numeric"
+      }) + ", " + d.toLocaleTimeString("id-ID", {
+        hour: "2-digit", minute: "2-digit"
+      }) + " WIB";
+    }
+
+    function getStatusStyle(status) {
+      switch (status) {
+        case "Disetujui":
+          return {
+            badge: "bg-emerald-100 text-emerald-800 border-emerald-200",
+            dot: "bg-emerald-500",
+            btnActive: "bg-emerald-600 text-white border-emerald-600 shadow-xs",
+            btnIdle: "bg-white text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50/60"
+          };
+        case "Ditangguhkan":
+          return {
+            badge: "bg-amber-100 text-amber-800 border-amber-200",
+            dot: "bg-amber-400",
+            btnActive: "bg-amber-500 text-white border-amber-500 shadow-xs",
+            btnIdle: "bg-white text-slate-600 border-slate-200 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50/60"
+          };
+        case "Ditolak":
+          return {
+            badge: "bg-rose-100 text-rose-800 border-rose-200",
+            dot: "bg-rose-500",
+            btnActive: "bg-rose-600 text-white border-rose-600 shadow-xs",
+            btnIdle: "bg-white text-slate-600 border-slate-200 hover:border-rose-400 hover:text-rose-700 hover:bg-rose-50/60"
+          };
+        default:
+          return {
+            badge: "bg-slate-100 text-slate-600 border-slate-200",
+            dot: "bg-slate-400",
+            btnActive: "",
+            btnIdle: ""
+          };
+      }
+    }
+
+    // =========================================================================
+    // 5. TOAST POP-UP REAL-TIME
+    // =========================================================================
+    function showToast({ title, message, type = "info", programId = null }) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+
+      const accent =
+        type === "Disetujui" ? "border-l-emerald-500" :
+        type === "Ditangguhkan" ? "border-l-amber-400" :
+        type === "Ditolak" ? "border-l-rose-500" :
+        type === "error" ? "border-l-rose-600" :
+        "border-l-brand-600";
+
+      el.className = `toast-enter pointer-events-auto bg-white border border-slate-200 border-l-4 ${accent} rounded-xl shadow-lg p-3.5 flex items-start gap-3 ${programId ? "cursor-pointer hover:bg-slate-50" : ""}`;
+      el.innerHTML = `
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-bold text-slate-900">${escapeHtml(title)}</p>
+          <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(message)}</p>
+        </div>
+        <button class="toast-close text-slate-400 hover:text-slate-700 p-0.5 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      `;
+
+      if (programId) {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest(".toast-close")) return;
+          jumpToProgram(programId);
+          el.remove();
+        });
+      }
+      el.querySelector(".toast-close").addEventListener("click", () => el.remove());
+
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = "all 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 5500);
+    }
+
+    // =========================================================================
+    // 6. RENDER RINGKASAN DASHBOARD
+    // =========================================================================
+    function renderStats() {
+      let approved = 0, deferred = 0, rejected = 0;
+      for (const p of PROGRAMS) {
+        const s = state.responses[p.id]?.status;
+        if (s === "Disetujui") approved++;
+        else if (s === "Ditangguhkan") deferred++;
+        else if (s === "Ditolak") rejected++;
+      }
+      const total = PROGRAMS.length;
+      const answered = approved + deferred + rejected;
+      const unanswered = total - answered;
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById("statApproved").textContent = approved;
+      document.getElementById("statDeferred").textContent = deferred;
+      document.getElementById("statRejected").textContent = rejected;
+      document.getElementById("statUnanswered").textContent = unanswered;
+      document.getElementById("progressText").textContent = `${answered} / ${total} (${pct}%)`;
+
+      document.getElementById("barApproved").style.width = `${(approved / total) * 100}%`;
+      document.getElementById("barPending").style.width = `${(deferred / total) * 100}%`;
+      document.getElementById("barRejected").style.width = `${(rejected / total) * 100}%`;
+    }
+
+    // =========================================================================
+    // 7. RENDER KARTU PROGRAM & KLASTER BERTINGKAT
+    // =========================================================================
+    function buildProgramCardHTML(p) {
+      const saved = state.responses[p.id];
+      const draft = state.drafts.get(p.id);
+      const isEditing = Boolean(draft);
+      const isSaving = state.savingIds.has(p.id);
+
+      const currentStatus = saved?.status || "Belum Direspon";
+      const selectedStatus = isEditing ? draft.status : saved?.status || null;
+      const statusStyle = getStatusStyle(currentStatus);
+      const historyCount = saved?.history?.length || 0;
+
+      const options = [
+        { val: "Disetujui",    icon: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` },
+        { val: "Ditangguhkan", icon: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>` },
+        { val: "Ditolak",      icon: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>` }
+      ];
+
+      const buttonsHtml = options.map(opt => {
+        const st = getStatusStyle(opt.val);
+        const active = selectedStatus === opt.val;
+        return `
+          <button
+            type="button"
+            data-action="select-status"
+            data-id="${p.id}"
+            data-status="${opt.val}"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition flex-1 sm:flex-none ${active ? st.btnActive : st.btnIdle}"
+          >
+            ${opt.icon}
+            <span>${opt.val}</span>
+          </button>
+        `;
+      }).join("");
+
+      const savedNoteHtml = (!isEditing && saved) ? `
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-xs text-slate-600 leading-relaxed min-w-0">
+            ${saved.note
+              ? `<span class="font-semibold text-slate-700">Catatan:</span> ${escapeHtml(saved.note)}`
+              : `<span class="italic text-slate-400">Tidak ada catatan tambahan</span>`
+            }
+          </div>
+          <div class="flex items-center gap-3 shrink-0 text-[11px] text-slate-500">
+            <span title="${formatFullDateTime(saved.updatedAtMs)}">Diperbarui ${formatRelativeTime(saved.updatedAtMs)}</span>
+            <button type="button" data-action="edit-note" data-id="${p.id}" class="font-semibold text-brand-700 hover:underline">
+              Ubah Catatan
+            </button>
+            ${historyCount > 0 ? `
+              <button type="button" data-action="open-history" data-id="${p.id}" class="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-2 py-1 rounded-lg transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Riwayat (${historyCount})
+              </button>
+            ` : ""}
+          </div>
+        </div>
+      ` : "";
+
+      const editorHtml = isEditing ? `
+        <div class="mt-3 pt-3 border-t border-brand-100 bg-brand-50/40 -mx-4 -mb-4 px-4 pb-4 rounded-b-xl space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-700">
+              Catatan untuk status <span class="underline">${draft.status}</span> <span class="font-normal text-slate-400">(opsional)</span>
+            </label>
+            ${saved && saved.status !== draft.status ? `
+              <span class="text-[11px] font-semibold text-brand-700">Revisi: ${saved.status} → ${draft.status}</span>
+            ` : ""}
+          </div>
+          <textarea
+            data-action="draft-note"
+            data-id="${p.id}"
+            rows="2"
+            placeholder="Tulis catatan, alasan, syarat revisi, atau arahan singkat (boleh dikosongkan)..."
+            class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 resize-y"
+          >${escapeHtml(draft.note)}</textarea>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" data-action="cancel-draft" data-id="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition" ${isSaving ? "disabled" : ""}>
+              Batal
+            </button>
+            <button type="button" data-action="save-response" data-id="${p.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition disabled:opacity-60" ${isSaving ? "disabled" : ""}>
+              ${isSaving ? "Menyimpan..." : (saved ? "Simpan Perubahan" : "Simpan Respon")}
+            </button>
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <div id="card-${p.id}" class="program-card bg-white rounded-xl border ${isEditing ? "border-brand-500 ring-2 ring-brand-500/15" : "border-slate-200/90 hover:border-slate-300"} p-4 transition">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Left Info -->
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 tracking-tight">${p.id}</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusStyle.badge}">
+                  <span class="w-1.5 h-1.5 rounded-full ${statusStyle.dot}"></span>
+                  ${currentStatus}
+                </span>
+                ${saved && saved.revisionCount > 0 ? `
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">Direvisi ${saved.revisionCount}x</span>
+                ` : ""}
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(p.name)}</h4>
+            </div>
+
+            <!-- Right 3 Action Buttons (Single Choice) -->
+            <div class="flex items-center gap-2 shrink-0 w-full lg:w-auto">
+              ${buttonsHtml}
+            </div>
+          </div>
+
+          ${savedNoteHtml}
+          ${editorHtml}
+        </div>
+      `;
+    }
+
+    function updateSingleCard(programId) {
+      const el = document.getElementById(`card-${programId}`);
+      const prog = PROGRAM_MAP.get(programId);
+      if (!el || !prog) return;
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = buildProgramCardHTML(prog).trim();
+      el.replaceWith(wrapper.firstElementChild);
+    }
+
+    function renderPrograms() {
+      const container = document.getElementById("programContainer");
+      const q = state.searchQuery.trim().toLowerCase();
+
+      // Filter programs
+      const filtered = PROGRAMS.filter(p => {
+        if (state.activeCat !== "ALL" && p.cat !== state.activeCat) return false;
+        const resp = state.responses[p.id];
+        const st = resp?.status || "Belum Direspon";
+        if (state.activeStatus !== "ALL" && st !== state.activeStatus) return false;
+        if (q) {
+          const hay = `${p.id} ${p.name} ${p.clusterName} ${p.subGroup} ${resp?.note || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800">Tidak ada program yang sesuai filter</h3>
+            <p class="text-xs text-slate-500">Coba ubah kata kunci pencarian atau klik "Semua Status".</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by Category -> Cluster -> SubGroup
+      const clustersMap = new Map();
+      for (const p of filtered) {
+        if (!clustersMap.has(p.clusterId)) {
+          clustersMap.set(p.clusterId, {
+            clusterId: p.clusterId,
+            cat: p.cat,
+            catLabel: p.catLabel,
+            clusterName: p.clusterName,
+            items: []
+          });
+        }
+        clustersMap.get(p.clusterId).items.push(p);
+      }
+
+      let html = "";
+      let lastCat = null;
+
+      for (const cluster of clustersMap.values()) {
+        if (state.activeCat === "ALL" && cluster.cat !== lastCat) {
+          lastCat = cluster.cat;
+          html += `
+            <div class="pt-2 flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold tracking-wide uppercase ${cluster.cat === "GTK" ? "bg-brand-600 text-white" : "bg-slate-800 text-white"}">
+                ${cluster.catLabel}
+              </span>
+              <div class="h-px bg-slate-200 flex-1"></div>
+            </div>
+          `;
+        }
+
+        const totalInCluster = cluster.items.length;
+        const answeredInCluster = cluster.items.filter(i => Boolean(state.responses[i.id]?.status)).length;
+        const isCollapsed = state.collapsedClusters.has(cluster.clusterId) && !q;
+
+        // Build inner cards with optional sub-group headings
+        let innerHtml = "";
+        let lastSub = null;
+        for (const item of cluster.items) {
+          if (item.subGroup && item.subGroup !== lastSub) {
+            lastSub = item.subGroup;
+            innerHtml += `
+              <div class="pt-2 first:pt-0 pb-1 flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-brand-600"></span>
+                <span class="text-xs font-bold text-brand-800 uppercase tracking-wide">${escapeHtml(item.subGroup)}</span>
+              </div>
+            `;
+          }
+          innerHtml += buildProgramCardHTML(item);
+        }
+
+        html += `
+          <div class="bg-white/70 rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+            <button type="button" data-action="toggle-cluster" data-cluster="${cluster.clusterId}" class="w-full px-4 sm:px-5 py-3.5 bg-white hover:bg-slate-50/80 flex items-center justify-between gap-3 text-left transition">
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-[15px] font-bold text-slate-900 truncate">${escapeHtml(cluster.clusterName)}</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">${answeredInCluster} dari ${totalInCluster} program telah direspon</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${answeredInCluster === totalInCluster ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}">
+                  ${answeredInCluster}/${totalInCluster}
+                </span>
+                <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isCollapsed ? "-rotate-90" : ""}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            <div class="${isCollapsed ? "hidden" : ""} p-3 sm:p-4 bg-slate-50/60 border-t border-slate-200/70 space-y-2.5">
+              ${innerHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 8. SIMPAN RESPON KE FIRESTORE + KIRIM NOTIFIKASI REAL-TIME
+    // =========================================================================
+    async function saveProgramResponse(programId) {
+      const draft = state.drafts.get(programId);
+      const prog = PROGRAM_MAP.get(programId);
+      if (!draft || !prog || state.savingIds.has(programId)) return;
+
+      state.savingIds.add(programId);
+      updateSingleCard(programId);
+
+      const prev = state.responses[programId];
+      const prevStatus = prev?.status || null;
+      const newStatus = draft.status;
+      const newNote = draft.note.trim();
+      const nowMs = Date.now();
+      const isRevision = Boolean(prevStatus);
+      const statusChanged = isRevision && prevStatus !== newStatus;
+      const newRevisionCount = statusChanged
+        ? (prev?.revisionCount || 0) + 1
+        : (prev?.revisionCount || 0);
+
+      const prevHistory = Array.isArray(prev?.history) ? prev.history : [];
+      const newHistoryEntry = {
+        status: newStatus,
+        prevStatus: prevStatus,
+        note: newNote,
+        timestampMs: nowMs
+      };
+      const updatedHistory = [newHistoryEntry, ...prevHistory].slice(0, 30);
+
+      try {
+        await setDoc(doc(db, "programs", programId), {
+          programId,
+          programName: prog.name,
+          category: prog.catLabel,
+          clusterName: prog.clusterName,
+          status: newStatus,
+          note: newNote,
+          updatedAt: serverTimestamp(),
+          updatedAtMs: nowMs,
+          revisionCount: newRevisionCount,
+          history: updatedHistory
+        });
+
+        await addDoc(collection(db, "notifications"), {
+          programId,
+          programName: prog.name,
+          category: prog.catLabel,
+          clusterName: prog.clusterName,
+          status: newStatus,
+          prevStatus: prevStatus,
+          note: newNote,
+          isRevision: statusChanged,
+          noteOnlyUpdate: isRevision && !statusChanged,
+          createdAt: serverTimestamp(),
+          createdAtMs: nowMs,
+          clientId: CLIENT_ID
+        });
+
+        state.drafts.delete(programId);
+        state.savingIds.delete(programId);
+
+        showToast({
+          title: statusChanged ? "Revisi Status Tersimpan" : "Respon Tersimpan",
+          message: `${prog.id} • ${prog.name} (${newStatus})`,
+          type: newStatus
+        });
+      } catch (err) {
+        console.error("Gagal menyimpan ke Firestore:", err);
+        state.savingIds.delete(programId);
+        updateSingleCard(programId);
+        showToast({
+          title: "Gagal Menyimpan",
+          message: "Periksa koneksi internet atau aturan Firestore Anda.",
+          type: "error"
+        });
+      }
+    }
+
+    // =========================================================================
+    // 9. RENDER NOTIFIKASI LONCENG (GAYA THREADS / INSTAGRAM)
+    // =========================================================================
+    function getNotifText(n) {
+      if (n.isRevision && n.prevStatus) {
+        return `Program <strong>${escapeHtml(n.programName)}</strong> direvisi dari <strong>${escapeHtml(n.prevStatus)}</strong> menjadi <strong>${escapeHtml(n.status)}</strong>`;
+      }
+      if (n.noteOnlyUpdate) {
+        return `Catatan pada program <strong>${escapeHtml(n.programName)}</strong> diperbarui (<strong>${escapeHtml(n.status)}</strong>)`;
+      }
+      return `Program <strong>${escapeHtml(n.programName)}</strong> telah diberikan respon (<strong>${escapeHtml(n.status)}</strong>)`;
+    }
+
+    function renderNotifications() {
+      const unreadCount = state.notifications.filter(n => !state.readIds.has(n.id)).length;
+
+      // Update Bell Badge
+      const badge = document.getElementById("bellBadge");
+      const drawerChip = document.getElementById("drawerUnreadChip");
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount > 99 ? "99+" : unreadCount;
+        badge.classList.remove("hidden");
+        drawerChip.textContent = `${unreadCount} baru`;
+        drawerChip.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+        drawerChip.classList.add("hidden");
+      }
+
+      // Render List inside Drawer
+      const listEl = document.getElementById("notifList");
+      const items = state.notifFilter === "UNREAD"
+        ? state.notifications.filter(n => !state.readIds.has(n.id))
+        : state.notifications;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+            </div>
+            <p class="text-sm font-bold text-slate-700">${state.notifFilter === "UNREAD" ? "Semua notifikasi sudah dibaca" : "Belum ada aktivitas"}</p>
+            <p class="text-xs text-slate-500">Setiap respon atau revisi program akan langsung muncul di sini secara real-time.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(n => {
+        const isUnread = !state.readIds.has(n.id);
+        const st = getStatusStyle(n.status);
+        return `
+          <button
+            type="button"
+            data-action="click-notif"
+            data-nid="${n.id}"
+            data-pid="${n.programId}"
+            class="w-full text-left px-5 py-3.5 hover:bg-slate-50 transition flex items-start gap-3 ${isUnread ? "bg-brand-50/40" : "bg-white"}"
+          >
+            <div class="mt-1 relative shrink-0">
+              <span class="w-9 h-9 rounded-full flex items-center justify-center border ${st.badge}">
+                <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span>
+              </span>
+              ${isUnread ? `<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>` : ""}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(n.programId)}</span>
+                <span class="text-[10px] font-medium text-slate-500 truncate">${escapeHtml(n.category || "")}</span>
+              </div>
+              <p class="text-xs text-slate-800 leading-relaxed">${getNotifText(n)}</p>
+              ${n.note ? `<p class="mt-1 text-[11px] text-slate-600 bg-slate-100/80 px-2.5 py-1.5 rounded-lg line-clamp-2">"${escapeHtml(n.note)}"</p>` : ""}
+              <div class="mt-1.5 flex items-center gap-2 text-[11px]">
+                <span class="font-semibold text-brand-700">${formatRelativeTime(n.timeMs)}</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-slate-400">${formatFullDateTime(n.timeMs)}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openNotifDrawer() {
+      const backdrop = document.getElementById("notifBackdrop");
+      const drawer = document.getElementById("notifDrawer");
+      backdrop.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        drawer.classList.remove("translate-x-full");
+      });
+      renderNotifications();
+    }
+
+    function closeNotifDrawer() {
+      const backdrop = document.getElementById("notifBackdrop");
+      const drawer = document.getElementById("notifDrawer");
+      backdrop.classList.add("opacity-0");
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => backdrop.classList.add("hidden"), 250);
+    }
+
+    function jumpToProgram(programId) {
+      const prog = PROGRAM_MAP.get(programId);
+      if (!prog) return;
+
+      closeNotifDrawer();
+
+      // Pastikan program terlihat (reset filter jika menyembunyikannya)
+      let needsRender = false;
+      if (state.activeCat !== "ALL" && state.activeCat !== prog.cat) {
+        state.activeCat = "ALL";
+        syncCategoryTabsUI();
+        needsRender = true;
+      }
+      if (state.activeStatus !== "ALL") {
+        state.activeStatus = "ALL";
+        syncStatusPillsUI();
+        needsRender = true;
+      }
+      if (state.searchQuery) {
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("btnClearSearch").classList.add("hidden");
+        needsRender = true;
+      }
+      if (state.collapsedClusters.has(prog.clusterId)) {
+        state.collapsedClusters.delete(prog.clusterId);
+        needsRender = true;
+      }
+      if (needsRender) renderPrograms();
+
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`card-${programId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.remove("card-highlight");
+          void card.offsetWidth;
+          card.classList.add("card-highlight");
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. MODAL RIWAYAT PERUBAHAN
+    // =========================================================================
+    function openHistoryModal(programId) {
+      const prog = PROGRAM_MAP.get(programId);
+      const resp = state.responses[programId];
+      if (!prog || !resp) return;
+
+      document.getElementById("historyCode").textContent = `${prog.id} • ${prog.catLabel}`;
+      document.getElementById("historyTitle").textContent = prog.name;
+      document.getElementById("historySubtitle").textContent = prog.clusterName + (prog.subGroup ? ` — ${prog.subGroup}` : "");
+
+      const history = Array.isArray(resp.history) ? resp.history : [];
+      const body = document.getElementById("historyBody");
+
+      if (history.length === 0) {
+        body.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Belum ada riwayat perubahan.</p>`;
+      } else {
+        body.innerHTML = history.map((h, idx) => {
+          const st = getStatusStyle(h.status);
+          return `
+            <div class="relative pl-6 pb-4 last:pb-0 border-l-2 ${idx === 0 ? "border-brand-500" : "border-slate-200"}">
+              <span class="absolute -left-[7px] top-1 w-3 h-3 rounded-full ring-4 ring-white ${st.dot}"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.badge}">${escapeHtml(h.status)}</span>
+                  ${h.prevStatus && h.prevStatus !== h.status ? `<span class="text-[11px] text-slate-500">(dari ${escapeHtml(h.prevStatus)})</span>` : ""}
+                  ${idx === 0 ? `<span class="text-[10px] font-bold text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded">Terbaru</span>` : ""}
+                </div>
+                <span class="text-[11px] text-slate-500">${formatFullDateTime(h.timestampMs)}</span>
+              </div>
+              <p class="mt-1.5 text-xs ${h.note ? "text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-100" : "text-slate-400 italic"}">
+                ${h.note ? escapeHtml(h.note) : "Tanpa catatan tambahan"}
+              </p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const modal = document.getElementById("historyModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById("historyModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 11. EKSPOR EXCEL (.XLSX) & PDF (A4)
+    // =========================================================================
+    function exportToExcel() {
+      if (typeof XLSX === "undefined") {
+        showToast({ title: "Library Excel Belum Siap", message: "Coba ulangi beberapa detik lagi.", type: "error" });
+        return;
+      }
+
+      const rows = PROGRAMS.map((p, i) => {
+        const r = state.responses[p.id];
+        return {
+          "No": i + 1,
+          "Kode": p.id,
+          "Kategori": p.catLabel,
+          "Klaster Program": p.clusterName,
+          "Sub-Kelompok": p.subGroup || "-",
+          "Nama Program": p.name,
+          "Status Respon": r?.status || "Belum Direspon",
+          "Catatan": r?.note || "-",
+          "Jumlah Revisi": r?.revisionCount || 0,
+          "Waktu Update Terakhir": r?.updatedAtMs ? formatFullDateTime(r.updatedAtMs) : "-"
+        };
+      });
+
+      const approved = rows.filter(r => r["Status Respon"] === "Disetujui").length;
+      const deferred = rows.filter(r => r["Status Respon"] === "Ditangguhkan").length;
+      const rejected = rows.filter(r => r["Status Respon"] === "Ditolak").length;
+      const unanswered = rows.length - approved - deferred - rejected;
+
+      const summaryRows = [
+        { "Keterangan": "Total Unit Program", "Jumlah": rows.length },
+        { "Keterangan": "Disetujui", "Jumlah": approved },
+        { "Keterangan": "Ditangguhkan", "Jumlah": deferred },
+        { "Keterangan": "Ditolak", "Jumlah": rejected },
+        { "Keterangan": "Belum Direspon", "Jumlah": unanswered },
+        { "Keterangan": "Waktu Ekspor", "Jumlah": formatFullDateTime(Date.now()) }
+      ];
+
+      const wb = XLSX.utils.book_new();
+      const ws1 = XLSX.utils.json_to_sheet(rows);
+      ws1["!cols"] = [
+        { wch: 5 }, { wch: 10 }, { wch: 24 }, { wch: 36 },
+        { wch: 26 }, { wch: 44 }, { wch: 16 }, { wch: 38 }, { wch: 14 }, { wch: 24 }
+      ];
+      const ws2 = XLSX.utils.json_to_sheet(summaryRows);
+      ws2["!cols"] = [{ wch: 24 }, { wch: 24 }];
+
+      XLSX.utils.book_append_sheet(wb, ws1, "Rekap Rancangan Program");
+      XLSX.utils.book_append_sheet(wb, ws2, "Ringkasan");
+
+      const dateTag = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `Rekap_Rancangan_Program_${dateTag}.xlsx`);
+      showToast({ title: "Excel Berhasil Diunduh", message: `Rekap_Rancangan_Program_${dateTag}.xlsx` });
+    }
+
+    function exportToPdf() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast({ title: "Library PDF Belum Siap", message: "Coba ulangi beberapa detik lagi.", type: "error" });
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+      let approved = 0, deferred = 0, rejected = 0;
+      const tableBody = PROGRAMS.map((p, i) => {
+        const r = state.responses[p.id];
+        const st = r?.status || "Belum Direspon";
+        if (st === "Disetujui") approved++;
+        else if (st === "Ditangguhkan") deferred++;
+        else if (st === "Ditolak") rejected++;
+
+        return [
+          i + 1,
+          p.id,
+          p.cat === "GTK" ? "Program GTK" : "Orang Tua",
+          p.clusterName,
+          p.subGroup ? `${p.name}\n(${p.subGroup})` : p.name,
+          st,
+          r?.note || "-",
+          r?.updatedAtMs ? formatFullDateTime(r.updatedAtMs) : "-"
+        ];
+      });
+      const unanswered = PROGRAMS.length - approved - deferred - rejected;
+
+      // Header Dokumen
+      docPdf.setFont("helvetica", "bold");
+      docPdf.setFontSize(14);
+      docPdf.setTextColor(21, 104, 104);
+      docPdf.text("REKAP PENGAJUAN RANCANGAN PROGRAM", 14, 15);
+
+      docPdf.setFont("helvetica", "normal");
+      docPdf.setFontSize(9.5);
+      docPdf.setTextColor(71, 85, 105);
+      docPdf.text("Program GTK dan Kerja Sama Orang Tua/Wali Murid  |  Dicetak: " + formatFullDateTime(Date.now()), 14, 21);
+
+      // Ringkasan Baris
+      docPdf.setFont("helvetica", "bold");
+      docPdf.setFontSize(9);
+      docPdf.setTextColor(15, 23, 42);
+      docPdf.text(
+        `Total: ${PROGRAMS.length}   •   Disetujui: ${approved}   •   Ditangguhkan: ${deferred}   •   Ditolak: ${rejected}   •   Belum Direspon: ${unanswered}`,
+        14,
+        27
+      );
+
+      docPdf.autoTable({
+        startY: 31,
+        head: [["No", "Kode", "Kategori", "Klaster", "Nama Program", "Status", "Catatan", "Waktu Update"]],
+        body: tableBody,
+        theme: "grid",
+        styles: { fontSize: 7.5, cellPadding: 2.2, valign: "top", textColor: [30, 41, 59] },
+        headStyles: { fillColor: [21, 104, 104], textColor: 255, fontStyle: "bold" },
+        columnStyles: {
+          0: { cellWidth: 9, halign: "center" },
+          1: { cellWidth: 16, fontStyle: "bold" },
+          2: { cellWidth: 22 },
+          3: { cellWidth: 42 },
+          4: { cellWidth: 56 },
+          5: { cellWidth: 24, fontStyle: "bold", halign: "center" },
+          6: { cellWidth: 64 },
+          7: { cellWidth: 34 }
+        },
+        didParseCell(data) {
+          if (data.section === "body" && data.column.index === 5) {
+            const val = data.cell.raw;
+            if (val === "Disetujui") { data.cell.styles.textColor = [5, 150, 105]; data.cell.styles.fillColor = [236, 253, 245]; }
+            else if (val === "Ditangguhkan") { data.cell.styles.textColor = [180, 83, 9]; data.cell.styles.fillColor = [255, 251, 235]; }
+            else if (val === "Ditolak") { data.cell.styles.textColor = [225, 29, 72]; data.cell.styles.fillColor = [255, 241, 242]; }
+            else { data.cell.styles.textColor = [100, 116, 139]; }
+          }
+        }
+      });
+
+      const dateTag = new Date().toISOString().slice(0, 10);
+      docPdf.save(`Rekap_Rancangan_Program_${dateTag}.pdf`);
+      showToast({ title: "PDF Berhasil Diunduh", message: `Rekap_Rancangan_Program_${dateTag}.pdf` });
+    }
+
+    // =========================================================================
+    // 12. LISTENER REAL-TIME FIRESTORE
+    // =========================================================================
+    function setSyncStatus(status) {
+      const badge = document.getElementById("syncBadge");
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      if (status === "online") {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+        txt.textContent = "Live Real-Time";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500";
+        txt.textContent = "Koneksi Terputus";
+      }
+    }
+
+    // Listener 1: Status 63 Program
+    onSnapshot(
+      collection(db, "programs"),
+      (snapshot) => {
+        setSyncStatus("online");
+        const nextMap = {};
+        snapshot.forEach((d) => {
+          const data = d.data();
+          const serverMs = data.updatedAt?.toMillis?.() || data.updatedAtMs || Date.now();
+          nextMap[d.id] = {
+            status: data.status,
+            note: data.note || "",
+            updatedAtMs: serverMs,
+            revisionCount: data.revisionCount || 0,
+            history: Array.isArray(data.history) ? data.history : []
+          };
+        });
+        state.responses = nextMap;
+        renderStats();
+
+        // Jika tidak ada textarea yang sedang fokus, render ulang bersih;
+        // jika sedang mengetik catatan, perbarui kartu lain saja agar ketikan tidak terganggu.
+        const activeEl = document.activeElement;
+        const isTypingNote = activeEl && activeEl.dataset?.action === "draft-note";
+        if (isTypingNote) {
+          const editingId = activeEl.dataset.id;
+          snapshot.docChanges().forEach(ch => {
+            if (ch.doc.id !== editingId) updateSingleCard(ch.doc.id);
+          });
+        } else {
+          renderPrograms();
+        }
+      },
+      (err) => {
+        console.error("Firestore programs listener error:", err);
+        setSyncStatus("offline");
+      }
+    );
+
+    // Listener 2: Riwayat Notifikasi Real-Time
+    const notifQuery = query(
+      collection(db, "notifications"),
+      orderBy("createdAtMs", "desc"),
+      limit(100)
+    );
+
+    onSnapshot(
+      notifQuery,
+      (snapshot) => {
+        const list = [];
+        snapshot.forEach((d) => {
+          const data = d.data();
+          list.push({
+            id: d.id,
+            ...data,
+            timeMs: data.createdAt?.toMillis?.() || data.createdAtMs || Date.now()
+          });
+        });
+
+        // Tampilkan pop-up toast HANYA untuk notifikasi baru dari perangkat lain setelah halaman terbuka
+        if (state.initialNotifLoaded) {
+          snapshot.docChanges().forEach((change) => {
+            if (change.type === "added") {
+              const data = change.doc.data();
+              if (data.clientId !== CLIENT_ID) {
+                const msg = data.isRevision && data.prevStatus
+                  ? `Program "${data.programName}" direvisi: ${data.prevStatus} → ${data.status} • Baru saja`
+                  : `Program "${data.programName}" telah diberikan respon (${data.status}) • Baru saja`;
+                showToast({
+                  title: "Pemberitahuan Baru",
+                  message: msg,
+                  type: data.status,
+                  programId: data.programId
+                });
+              }
+            }
+          });
+        }
+
+        state.notifications = list;
+        state.initialNotifLoaded = true;
+        renderNotifications();
+      },
+      (err) => {
+        console.error("Firestore notifications listener error:", err);
+      }
+    );
+
+    // Segarkan label waktu relatif ("30 menit yang lalu") otomatis tiap 30 detik
+    setInterval(() => {
+      renderNotifications();
+      const activeEl = document.activeElement;
+      if (!(activeEl && activeEl.dataset?.action === "draft-note")) {
+        renderPrograms();
+      }
+    }, 30000);
+
+    // =========================================================================
+    // 13. EVENT HANDLERS UI
+    // =========================================================================
+    function syncCategoryTabsUI() {
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        const active = btn.dataset.cat === state.activeCat;
+        btn.className = `cat-tab flex-1 md:flex-none px-4 py-2 rounded-lg text-xs transition whitespace-nowrap ${
+          active ? "font-bold bg-white text-brand-700 shadow-xs" : "font-semibold text-slate-600 hover:text-slate-900"
+        }`;
+      });
+    }
+
+    function syncStatusPillsUI() {
+      document.querySelectorAll(".status-pill").forEach(btn => {
+        const active = btn.dataset.status === state.activeStatus;
+        btn.className = `status-pill px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+          active ? "bg-brand-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+        }`;
+      });
+    }
+
+    // Event Delegation untuk Program Container
+    document.getElementById("programContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "toggle-cluster") {
+        const cid = btn.dataset.cluster;
+        if (state.collapsedClusters.has(cid)) state.collapsedClusters.delete(cid);
+        else state.collapsedClusters.add(cid);
+        renderPrograms();
+        return;
+      }
+
+      if (action === "select-status") {
+        const chosen = btn.dataset.status;
+        const existingDraft = state.drafts.get(id);
+        const saved = state.responses[id];
+        state.drafts.set(id, {
+          status: chosen,
+          note: existingDraft ? existingDraft.note : (saved?.note || "")
+        });
+        updateSingleCard(id);
+        const ta = document.querySelector(`textarea[data-id="${id}"]`);
+        if (ta) ta.focus();
+        return;
+      }
+
+      if (action === "edit-note") {
+        const saved = state.responses[id];
+        if (!saved) return;
+        state.drafts.set(id, { status: saved.status, note: saved.note || "" });
+        updateSingleCard(id);
+        const ta = document.querySelector(`textarea[data-id="${id}"]`);
+        if (ta) {
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }
+        return;
+      }
+
+      if (action === "cancel-draft") {
+        state.drafts.delete(id);
+        updateSingleCard(id);
+        return;
+      }
+
+      if (action === "save-response") {
+        saveProgramResponse(id);
+        return;
+      }
+
+      if (action === "open-history") {
+        openHistoryModal(id);
+      }
+    });
+
+    // Simpan isi ketikan catatan ke draft state secara live
+    document.getElementById("programContainer").addEventListener("input", (e) => {
+      if (e.target.dataset?.action === "draft-note") {
+        const id = e.target.dataset.id;
+        const draft = state.drafts.get(id);
+        if (draft) draft.note = e.target.value;
+      }
+    });
+
+    // Category Tabs
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeCat = btn.dataset.cat;
+        syncCategoryTabsUI();
+        renderPrograms();
+      });
+    });
+
+    // Status Filter Pills
+    document.querySelectorAll(".status-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeStatus = btn.dataset.status;
+        syncStatusPillsUI();
+        renderPrograms();
+      });
+    });
+
+    // Quick Filter dari Kartu Ringkasan Dashboard
+    document.querySelectorAll("[data-quick-status]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.quickStatus;
+        state.activeStatus = state.activeStatus === target ? "ALL" : target;
+        syncStatusPillsUI();
+        renderPrograms();
+      });
+    });
+
+    // Search Input
+    const searchInput = document.getElementById("searchInput");
+    const btnClearSearch = document.getElementById("btnClearSearch");
+    searchInput.addEventListener("input", () => {
+      state.searchQuery = searchInput.value;
+      btnClearSearch.classList.toggle("hidden", !state.searchQuery);
+      renderPrograms();
+    });
+    btnClearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      state.searchQuery = "";
+      btnClearSearch.classList.add("hidden");
+      renderPrograms();
+    });
+
+    // Toggle All Clusters
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      const allClusterIds = [...new Set(PROGRAMS.map(p => p.clusterId))];
+      if (state.collapsedClusters.size < allClusterIds.length) {
+        allClusterIds.forEach(c => state.collapsedClusters.add(c));
+        e.target.textContent = "Buka Semua Klaster";
+      } else {
+        state.collapsedClusters.clear();
+        e.target.textContent = "Tutup Semua Klaster";
+      }
+      renderPrograms();
+    });
+
+    // Bell & Notification Drawer Events
+    document.getElementById("btnBell").addEventListener("click", openNotifDrawer);
+    document.getElementById("btnCloseNotif").addEventListener("click", closeNotifDrawer);
+    document.getElementById("notifBackdrop").addEventListener("click", closeNotifDrawer);
+
+    document.querySelectorAll(".nfilter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.notifFilter = btn.dataset.nfilter;
+        document.querySelectorAll(".nfilter-btn").forEach(b => {
+          const active = b.dataset.nfilter === state.notifFilter;
+          b.className = `nfilter-btn px-2.5 py-1 rounded-lg text-xs transition ${
+            active ? "font-bold bg-white text-slate-800 shadow-xs border border-slate-200/70" : "font-semibold text-slate-500 hover:text-slate-800"
+          }`;
+        });
+        renderNotifications();
+      });
+    });
+
+    document.getElementById("btnMarkAllRead").addEventListener("click", () => {
+      state.notifications.forEach(n => state.readIds.add(n.id));
+      persistReadIds();
+      renderNotifications();
+    });
+
+    document.getElementById("notifList").addEventListener("click", (e) => {
+      const item = e.target.closest("[data-action='click-notif']");
+      if (!item) return;
+      state.readIds.add(item.dataset.nid);
+      persistReadIds();
+      renderNotifications();
+      jumpToProgram(item.dataset.pid);
+    });
+
+    // History Modal Close
+    document.getElementById("btnCloseHistory").addEventListener("click", closeHistoryModal);
+    document.getElementById("historyModal").addEventListener("click", (e) => {
+      if (e.target.id === "historyModal") closeHistoryModal();
+    });
+
+    // Export Buttons
+    document.getElementById("btnExportExcel").addEventListener("click", exportToExcel);
+    document.getElementById("btnExportExcelMobile").addEventListener("click", exportToExcel);
+    document.getElementById("btnExportPdf").addEventListener("click", exportToPdf);
+    document.getElementById("btnExportPdfMobile").addEventListener("click", exportToPdf);
+
+    // Render tampilan awal langsung tanpa menunggu database
+    renderStats();
+    renderPrograms();
+  </script>
+</body>
+</html>
