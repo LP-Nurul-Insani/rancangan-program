@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LP Nurul Insani — Rancangan Program GTK &amp; Kerja Sama Orang Tua</title>
+  <title>LP NURUL INSANI — Rancangan Program GTK &amp; Kerja Sama Orang Tua/Wali Murid</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,22 +21,23 @@
           },
           colors: {
             brand: {
-              50: '#eef8f8',
-              100: '#d4efef',
-              200: '#abdfdf',
-              400: '#2fa3a3',
-              500: '#1b8282',
+              50: '#eef9f8',
+              100: '#d1f0ee',
+              200: '#a4e1dd',
+              300: '#6bcac5',
+              400: '#2fa8a4',
+              500: '#198785',
               600: '#156868',
-              700: '#105353',
-              800: '#0b3d3e',
-              900: '#082c2d',
+              700: '#105355',
+              800: '#0b3d3f',
+              900: '#072a2c',
             }
           },
           boxShadow: {
             'xs': '0 1px 2px 0 rgba(15, 23, 42, 0.05)',
-            'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.07)',
-            'card': '0 4px 20px -4px rgba(15, 23, 42, 0.05)',
-            'glow': '0 12px 32px -8px rgba(21, 104, 104, 0.22)',
+            'soft': '0 14px 36px -12px rgba(11, 61, 63, 0.10)',
+            'card': '0 6px 22px -6px rgba(15, 23, 42, 0.07)',
+            'glow': '0 12px 30px -8px rgba(21, 104, 104, 0.32)',
           }
         }
       }
@@ -51,33 +52,36 @@
   <style>
     html { scroll-behavior: smooth; }
     body {
-      background-color: #f6fafa;
+      background-color: #ecf4f5;
       background-image:
-        radial-gradient(at 0% 0%, rgba(21, 104, 104, 0.07) 0px, transparent 48%),
-        radial-gradient(at 100% 10%, rgba(14, 165, 233, 0.06) 0px, transparent 45%);
+        radial-gradient(at 0% 0%, rgba(21, 104, 104, 0.16) 0px, transparent 46%),
+        radial-gradient(at 100% 4%, rgba(14, 165, 233, 0.14) 0px, transparent 44%),
+        radial-gradient(at 50% 55%, rgba(16, 185, 129, 0.07) 0px, transparent 52%),
+        radial-gradient(at 92% 95%, rgba(79, 70, 229, 0.09) 0px, transparent 42%);
+      background-attachment: fixed;
       color: #0f172a;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Gradien Judul Hero Profesional */
-    .hero-gradient-text {
-      background: linear-gradient(125deg, #0b3b3c 0%, #156868 48%, #0284c7 100%);
+    /* Gradien Judul Hero Cerah di atas Banner Gelap */
+    .hero-title-gradient {
+      background: linear-gradient(115deg, #ffffff 0%, #d1fae5 52%, #fde68a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* Pola titik halus dekoratif */
-    .dot-pattern {
-      background-image: radial-gradient(rgba(21, 104, 104, 0.16) 1.25px, transparent 1.25px);
+    /* Pola titik dekoratif terang untuk banner gelap */
+    .dot-pattern-light {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
       background-size: 16px 16px;
     }
 
     /* Highlight animasi saat lompat dari notifikasi */
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(21, 104, 104, 0.45); background-color: #eef8f8; }
-      70% { box-shadow: 0 0 0 12px rgba(21, 104, 104, 0); background-color: #eef8f8; }
+      0% { box-shadow: 0 0 0 0 rgba(21, 104, 104, 0.48); background-color: #eef9f8; }
+      70% { box-shadow: 0 0 0 12px rgba(21, 104, 104, 0); background-color: #eef9f8; }
       100% { box-shadow: 0 0 0 0 rgba(21, 104, 104, 0); background-color: #ffffff; }
     }
     .card-highlight {
@@ -101,26 +105,28 @@
     /* Custom scrollbar halus */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ===================== HEADER ===================== -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-2.5">
+  <header class="sticky top-0 z-30 bg-white/88 backdrop-blur-xl border-b border-brand-200/60 shadow-xs">
+    <!-- Aksen Garis Gradien Atas -->
+    <div class="h-1 w-full bg-gradient-to-r from-brand-700 via-emerald-500 to-sky-500"></div>
+
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-[68px] flex items-center justify-between gap-2.5">
       <!-- Logo & Identitas -->
       <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
         <div id="headerLogoSlot" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-glow shrink-0 overflow-hidden ring-2 ring-brand-100">
-          <!-- Default Monogram (otomatis terganti saat MEDIA_CONFIG.logoUrl diisi) -->
           <span class="font-extrabold text-sm tracking-tight">LP</span>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate group-hover:text-brand-700 transition">
-            LP Nurul Insani
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide truncate group-hover:text-brand-700 transition">
+            LP NURUL INSANI
           </h1>
-          <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">
+          <p class="text-[11px] sm:text-xs font-semibold text-brand-700/80 truncate">
             Divisi Layanan Pendidikan &amp; Program
           </p>
         </div>
@@ -134,13 +140,13 @@
             id="btnExportToggle"
             type="button"
             aria-expanded="false"
-            class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 shadow-sm hover:shadow-glow transition"
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-600 via-teal-600 to-sky-600 hover:from-brand-700 hover:via-teal-700 hover:to-sky-700 shadow-glow transition"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
             <span>Ekspor</span>
-            <svg id="exportChevron" class="w-3.5 h-3.5 opacity-80 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <svg id="exportChevron" class="w-3.5 h-3.5 opacity-90 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -150,8 +156,8 @@
             id="exportMenu"
             class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-1.5 z-40 origin-top-right"
           >
-            <button id="btnExportExcel" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-50/80 text-left transition group">
-              <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <button id="btnExportExcel" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-left transition group">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
@@ -161,8 +167,8 @@
                 <p class="text-[11px] text-slate-500">Tabel rekap siap olah</p>
               </div>
             </button>
-            <button id="btnExportPdf" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-rose-50/80 text-left transition group mt-0.5">
-              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <button id="btnExportPdf" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-rose-50 text-left transition group mt-0.5">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
@@ -176,7 +182,7 @@
         </div>
 
         <!-- Bell Notification Button -->
-        <button id="btnBell" type="button" aria-label="Notifikasi Aktivitas" class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-slate-200/90 bg-white hover:bg-brand-50/60 hover:border-brand-200 flex items-center justify-center text-slate-700 hover:text-brand-700 transition shadow-xs">
+        <button id="btnBell" type="button" aria-label="Notifikasi Aktivitas" class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-brand-200/80 bg-brand-50/70 hover:bg-brand-100/80 flex items-center justify-center text-brand-700 transition shadow-xs">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
@@ -189,67 +195,66 @@
   <!-- ===================== MAIN CONTENT ===================== -->
   <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12 space-y-6 sm:space-y-8">
 
-    <!-- ===================== HERO BANNER ===================== -->
-    <section class="relative overflow-hidden rounded-3xl bg-white border border-slate-200/80 shadow-soft">
-      <!-- Dekorasi Gradien & Dot Pattern -->
-      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-brand-100/60 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-sky-100/60 blur-3xl"></div>
-      <div class="pointer-events-none absolute top-6 right-6 w-28 h-28 dot-pattern opacity-60 hidden lg:block"></div>
+    <!-- ===================== HERO BANNER BERGRADASI HIDUP ===================== -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#072c2e] via-[#10575a] to-[#0e416c] text-white shadow-soft border border-brand-700/40">
+      <!-- Dekorasi Cahaya Gradien & Dot Pattern -->
+      <div class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-sky-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-6 right-6 w-32 h-32 dot-pattern-light opacity-75 hidden lg:block"></div>
 
       <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-5 sm:p-8 lg:p-10">
         <!-- Kolom Kiri: Judul Utama Bergradasi -->
         <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200/70 text-brand-700 text-[11px] sm:text-xs font-bold tracking-wide uppercase">
-            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-            Portal Pengajuan Program Kerja
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-emerald-100 text-[11px] sm:text-xs font-bold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.8)]"></span>
+            Tinjauan Rancangan Program
           </div>
 
-          <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.2] hero-gradient-text">
+          <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.2] hero-title-gradient">
             Rancangan Program GTK &amp; Kerja Sama Orang Tua/Wali Murid
           </h2>
 
-          <div class="flex items-center gap-2.5 text-slate-600">
-            <span class="w-8 h-0.5 rounded-full bg-gradient-to-r from-brand-600 to-sky-500 shrink-0"></span>
-            <p class="text-sm sm:text-base font-bold text-slate-700">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-1 rounded-full bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300 shrink-0"></span>
+            <p class="text-sm sm:text-base font-bold text-teal-50/95 tracking-wide">
               Lembaga Pendidikan (LP) Nurul Insani
             </p>
           </div>
 
           <!-- Tombol Navigasi Cepat -->
           <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <a href="#daftar-program" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-glow transition">
+            <a href="#daftar-program" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-950/20 transition">
               <span>Tinjau Program</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
               </svg>
             </a>
-            <a href="#rekap-status" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100/90 hover:bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-bold transition">
+            <a href="#rekap-status" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition">
               <span>Lihat Rekap</span>
             </a>
           </div>
         </div>
 
-        <!-- Kolom Kanan: Slot Foto Gedung Sekolah/Madrasah -->
+        <!-- Kolom Kanan: Foto Gedung Madrasah -->
         <div class="lg:col-span-5">
-          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 bg-gradient-to-br from-brand-50 via-white to-sky-50 aspect-[16/10] shadow-card group">
-            <!-- Container Foto (otomatis terisi saat MEDIA_CONFIG.buildingPhotoUrl diisi) -->
+          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-white/25 bg-gradient-to-br from-brand-800/80 to-slate-900/70 aspect-[16/10] shadow-2xl group">
             <div id="buildingPhotoSlot" class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
-              <div class="w-16 h-16 rounded-2xl bg-white shadow-soft border border-brand-100 flex items-center justify-center text-brand-600 mb-3">
+              <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-emerald-200 mb-3">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
               </div>
-              <p class="text-xs sm:text-sm font-bold text-slate-700">Foto Gedung LP Nurul Insani</p>
-              <p class="text-[11px] text-slate-400 mt-0.5 max-w-[230px]">Area banner foto madrasah siap dipasang</p>
+              <p class="text-xs sm:text-sm font-bold text-white">Foto Gedung LP Nurul Insani</p>
+              <p class="text-[11px] text-teal-100/75 mt-0.5 max-w-[230px]">Unggah file gedung.jpg di repositori GitHub</p>
             </div>
 
             <!-- Floating Mini Pill di Sudut Foto -->
             <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md shadow-sm border border-white/80 text-[11px] font-bold text-slate-800">
-                <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md shadow-md text-[11px] font-extrabold text-brand-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>14 Klaster</span>
               </div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-700/95 backdrop-blur-md shadow-sm text-[11px] font-bold text-white">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-sky-600 backdrop-blur-md shadow-md border border-white/25 text-[11px] font-extrabold text-white">
                 <span>63 Unit Program</span>
               </div>
             </div>
@@ -258,11 +263,12 @@
       </div>
     </section>
 
-    <!-- ===================== REKAP STATUS PENGAJUAN + DIAGRAM VISUAL ===================== -->
-    <section id="rekap-status" class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-soft space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- ===================== REKAP STATUS PENGAJUAN (DITATA ULANG RAPI & BERWARNA) ===================== -->
+    <section id="rekap-status" class="bg-white/90 backdrop-blur-md rounded-3xl border border-brand-200/60 overflow-hidden shadow-soft">
+      <!-- Header Band Lembut -->
+      <div class="px-5 sm:px-7 py-4 sm:py-5 bg-gradient-to-r from-brand-50/90 via-white to-sky-50/80 border-b border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
@@ -274,187 +280,218 @@
         </div>
 
         <!-- Jumlah Program Terpisah Rapi dari Persentase -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 w-fit">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border border-brand-200/80 shadow-xs w-fit">
+          <span class="w-2 h-2 rounded-full bg-brand-500"></span>
           <span class="text-xs font-semibold text-slate-500">Program Direspon</span>
-          <span class="h-3.5 w-px bg-slate-300"></span>
+          <span class="h-3.5 w-px bg-slate-200"></span>
           <span class="text-xs sm:text-sm font-extrabold text-brand-700">
             <span id="answeredCount">0</span> <span class="font-semibold text-slate-400">dari</span> 63
           </span>
         </div>
       </div>
 
-      <!-- Layout Grid: Diagram Donut (Kiri) + 4 Kartu Statistik (Kanan) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <!-- Diagram Donat Visual Persentase -->
-        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-brand-50/40 border border-slate-200/70">
-          <div class="relative w-36 h-36 sm:w-40 sm:h-40 shrink-0">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 140 140" aria-label="Diagram Persentase Progres">
-              <!-- Track Lingkaran Dasar -->
-              <circle cx="70" cy="70" r="54" fill="none" stroke="#e2e8f0" stroke-width="14" />
-              <!-- Segmen Disetujui (Emerald) -->
-              <circle id="donutApproved" cx="70" cy="70" r="54" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
-              <!-- Segmen Ditangguhkan (Amber) -->
-              <circle id="donutDeferred" cx="70" cy="70" r="54" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
-              <!-- Segmen Ditolak (Rose) -->
-              <circle id="donutRejected" cx="70" cy="70" r="54" fill="none" stroke="#f43f5e" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
-            </svg>
-            <!-- Angka Persentase di Tengah Diagram -->
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span id="donutPercent" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-none">0%</span>
-              <span class="text-[11px] font-semibold text-slate-500 mt-1">Terespon</span>
+      <!-- Konten Grid Seimbang (Kiri Panel Gelap Bergradasi + Kanan 4 Kartu Berwarna) -->
+      <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Kiri: Panel Diagram Donat Bergradasi (Tinggi Sejajar Kanan, Tanpa Teks Terpotong) -->
+        <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0a383a] via-[#125a5e] to-[#134e6f] text-white p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-glow relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-400/15 blur-2xl"></div>
+
+          <div class="relative flex flex-col items-center justify-center pt-1">
+            <div class="relative w-40 h-40 shrink-0">
+              <svg class="w-full h-full -rotate-90 drop-shadow-sm" viewBox="0 0 140 140" aria-label="Diagram Persentase Progres">
+                <!-- Track Lingkaran Dasar -->
+                <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="14" />
+                <!-- Segmen Disetujui (Emerald Cerah) -->
+                <circle id="donutApproved" cx="70" cy="70" r="54" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
+                <!-- Segmen Ditangguhkan (Amber Cerah) -->
+                <circle id="donutDeferred" cx="70" cy="70" r="54" fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
+                <!-- Segmen Ditolak (Rose Cerah) -->
+                <circle id="donutRejected" cx="70" cy="70" r="54" fill="none" stroke="#fb7185" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
+              </svg>
+              <!-- Angka Persentase di Tengah Diagram -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="donutPercent" class="text-3xl font-extrabold text-white tracking-tight leading-none">0%</span>
+                <span class="text-[11px] font-semibold text-teal-100/85 mt-1">Terespon</span>
+              </div>
             </div>
           </div>
 
-          <!-- Legenda Mini Diagram -->
-          <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] font-semibold text-slate-600 w-full max-w-[240px]">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-              <span class="truncate">Disetujui</span>
-              <span id="pctApproved" class="ml-auto font-bold text-slate-800">0%</span>
+          <!-- Legenda Proporsional 2x2 Penuh (Bebas Terpotong) -->
+          <div class="relative grid grid-cols-2 gap-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="font-medium text-teal-50">Disetujui</span>
+              </div>
+              <span id="pctApproved" class="font-extrabold text-white">0%</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-              <span class="truncate">Ditangguhkan</span>
-              <span id="pctDeferred" class="ml-auto font-bold text-slate-800">0%</span>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="font-medium text-teal-50">Ditangguhkan</span>
+              </div>
+              <span id="pctDeferred" class="font-extrabold text-white">0%</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
-              <span class="truncate">Ditolak</span>
-              <span id="pctRejected" class="ml-auto font-bold text-slate-800">0%</span>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="font-medium text-teal-50">Ditolak</span>
+              </div>
+              <span id="pctRejected" class="font-extrabold text-white">0%</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
-              <span class="truncate">Menunggu</span>
-              <span id="pctUnanswered" class="ml-auto font-bold text-slate-800">100%</span>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
+                <span class="font-medium text-teal-50">Menunggu</span>
+              </div>
+              <span id="pctUnanswered" class="font-extrabold text-white">100%</span>
             </div>
           </div>
         </div>
 
-        <!-- 4 Kartu Metrik Interaktif (Klik untuk Filter Cepat) -->
-        <div class="lg:col-span-8 grid grid-cols-2 gap-3 sm:gap-4">
-          <button type="button" data-quick-status="Disetujui" class="group text-left p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-emerald-300 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span class="w-10 h-10 rounded-xl bg-emerald-100/90 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        <!-- Kanan: 4 Kartu Metrik Bergradasi Lembut & Kontras -->
+        <div class="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
+          <!-- Kartu 1: Disetujui -->
+          <button type="button" data-quick-status="Disetujui" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 hover:border-emerald-400 hover:shadow-card transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               </span>
-              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Filter</span>
+              <span class="text-[11px] font-bold text-emerald-700 bg-white/90 border border-emerald-200/80 px-2.5 py-1 rounded-full shadow-xs">Filter</span>
             </div>
-            <p id="statApproved" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 leading-none">0</p>
-            <p class="text-xs font-semibold text-slate-500 mt-1.5">Program Disetujui</p>
+            <div class="mt-4">
+              <p id="statApproved" class="text-3xl sm:text-[2rem] font-extrabold text-emerald-950 leading-none">0</p>
+              <p class="text-xs font-bold text-emerald-800/80 mt-2">Program Disetujui</p>
+            </div>
           </button>
 
-          <button type="button" data-quick-status="Ditangguhkan" class="group text-left p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-amber-300 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span class="w-10 h-10 rounded-xl bg-amber-100/90 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <!-- Kartu 2: Ditangguhkan -->
+          <button type="button" data-quick-status="Ditangguhkan" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50 via-white to-orange-50/60 hover:border-amber-400 hover:shadow-card transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               </span>
-              <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Filter</span>
+              <span class="text-[11px] font-bold text-amber-700 bg-white/90 border border-amber-200/80 px-2.5 py-1 rounded-full shadow-xs">Filter</span>
             </div>
-            <p id="statDeferred" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 leading-none">0</p>
-            <p class="text-xs font-semibold text-slate-500 mt-1.5">Program Ditangguhkan</p>
+            <div class="mt-4">
+              <p id="statDeferred" class="text-3xl sm:text-[2rem] font-extrabold text-amber-950 leading-none">0</p>
+              <p class="text-xs font-bold text-amber-800/80 mt-2">Program Ditangguhkan</p>
+            </div>
           </button>
 
-          <button type="button" data-quick-status="Ditolak" class="group text-left p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-rose-300 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span class="w-10 h-10 rounded-xl bg-rose-100/90 text-rose-600 flex items-center justify-center group-hover:scale-105 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          <!-- Kartu 3: Ditolak -->
+          <button type="button" data-quick-status="Ditolak" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-rose-200/90 bg-gradient-to-br from-rose-50 via-white to-pink-50/60 hover:border-rose-400 hover:shadow-card transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
               </span>
-              <span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">Filter</span>
+              <span class="text-[11px] font-bold text-rose-700 bg-white/90 border border-rose-200/80 px-2.5 py-1 rounded-full shadow-xs">Filter</span>
             </div>
-            <p id="statRejected" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 leading-none">0</p>
-            <p class="text-xs font-semibold text-slate-500 mt-1.5">Program Ditolak</p>
+            <div class="mt-4">
+              <p id="statRejected" class="text-3xl sm:text-[2rem] font-extrabold text-rose-950 leading-none">0</p>
+              <p class="text-xs font-bold text-rose-800/80 mt-2">Program Ditolak</p>
+            </div>
           </button>
 
-          <button type="button" data-quick-status="Belum Direspon" class="group text-left p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-slate-300 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center group-hover:scale-105 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <!-- Kartu 4: Belum Direspon -->
+          <button type="button" data-quick-status="Belum Direspon" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-sky-200/90 bg-gradient-to-br from-slate-100/90 via-white to-sky-50/70 hover:border-sky-400 hover:shadow-card transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               </span>
-              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">Filter</span>
+              <span class="text-[11px] font-bold text-slate-700 bg-white/90 border border-slate-200/80 px-2.5 py-1 rounded-full shadow-xs">Filter</span>
             </div>
-            <p id="statUnanswered" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 leading-none">63</p>
-            <p class="text-xs font-semibold text-slate-500 mt-1.5">Belum Direspon</p>
+            <div class="mt-4">
+              <p id="statUnanswered" class="text-3xl sm:text-[2rem] font-extrabold text-slate-900 leading-none">63</p>
+              <p class="text-xs font-bold text-slate-600 mt-2">Belum Direspon</p>
+            </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SOROTAN 2 PILAR BESAR (INTERAKTIF) ===================== -->
+    <!-- ===================== SOROTAN 2 BIDANG UTAMA (SERAGAM & BERWARNA) ===================== -->
     <section class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Dua Bidang Utama Program</h2>
-        <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">Klik bidang untuk memfokuskan tampilan</span>
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-brand-800/80">Dua Bidang Utama Program</h2>
+        <span class="text-[11px] font-semibold text-slate-500 hidden sm:inline">Klik bidang untuk memfokuskan daftar program</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
         <!-- Kartu Pilar 1: Program GTK -->
-        <button id="pillarCardGTK" type="button" data-pillar="GTK" class="pillar-card group relative overflow-hidden text-left p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200/80 hover:border-brand-400 shadow-card transition-all">
-          <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-brand-100/50 blur-2xl group-hover:bg-brand-200/50 transition"></div>
-          <div class="relative flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-sm shrink-0">
+        <button id="pillarCardGTK" type="button" data-pillar="GTK" class="pillar-card group relative overflow-hidden text-left p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-brand-50 via-white to-emerald-50/75 border-2 border-brand-200/70 hover:border-brand-500 shadow-card transition-all flex flex-col justify-between">
+          <div class="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-brand-200/45 blur-2xl group-hover:bg-brand-300/40 transition"></div>
+
+          <div class="relative flex items-start justify-between gap-3 w-full">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-600 text-white flex items-center justify-center shadow-glow shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                 </svg>
               </div>
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-50 text-brand-700">10 Klaster</span>
-                  <span id="pillarActiveGTK" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-600 text-white">Dipilih</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-brand-700 border border-brand-200/80">10 Klaster</span>
+                  <span id="pillarActiveGTK" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-600 text-white">Dipilih</span>
                 </div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1 truncate">Program GTK</h3>
-                <p class="text-xs text-slate-500 truncate">Guru &amp; Tenaga Kependidikan</p>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 leading-snug">Program GTK</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Guru &amp; Tenaga Kependidikan</p>
               </div>
             </div>
-            <div class="px-3 py-1.5 rounded-2xl bg-brand-50 border border-brand-100 text-center shrink-0">
-              <p class="text-base font-extrabold text-brand-700 leading-none">48</p>
-              <p class="text-[10px] font-semibold text-brand-600 mt-0.5">Item</p>
+            <div class="px-3.5 py-2 rounded-2xl bg-white/95 border border-brand-200/80 text-center shrink-0 shadow-xs">
+              <p class="text-lg font-extrabold text-brand-700 leading-none">48</p>
+              <p class="text-[10px] font-bold text-brand-600/80 mt-0.5">Program</p>
             </div>
           </div>
 
-          <div class="relative mt-4 pt-3.5 border-t border-slate-100 space-y-2">
+          <div class="relative mt-5 pt-3.5 border-t border-brand-200/50 space-y-2 w-full">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-600">Progres Respon GTK</span>
-              <span id="pillarProgressGTK" class="font-bold text-brand-700">0 / 48</span>
+              <span class="font-bold text-slate-600">Progres Respon Program</span>
+              <span id="pillarProgressGTK" class="font-extrabold text-brand-700">0 / 48</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-white/90 border border-brand-100 overflow-hidden p-0.5">
               <div id="pillarBarGTK" class="h-full rounded-full bg-gradient-to-r from-brand-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </button>
 
-        <!-- Kartu Pilar 2: Program Kerja Sama Orang Tua -->
-        <button id="pillarCardOT" type="button" data-pillar="OT" class="pillar-card group relative overflow-hidden text-left p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200/80 hover:border-sky-400 shadow-card transition-all">
-          <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-100/60 blur-2xl group-hover:bg-sky-200/60 transition"></div>
-          <div class="relative flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <!-- Kartu Pilar 2: Program Kerja Sama Orang Tua/Wali Murid -->
+        <button id="pillarCardOT" type="button" data-pillar="OT" class="pillar-card group relative overflow-hidden text-left p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-sky-50 via-white to-indigo-50/75 border-2 border-sky-200/70 hover:border-sky-500 shadow-card transition-all flex flex-col justify-between">
+          <div class="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-sky-200/50 blur-2xl group-hover:bg-sky-300/45 transition"></div>
+
+          <div class="relative flex items-start justify-between gap-3 w-full">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-50 text-sky-700">4 Klaster</span>
-                  <span id="pillarActiveOT" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-600 text-white">Dipilih</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-sky-700 border border-sky-200/80">4 Klaster</span>
+                  <span id="pillarActiveOT" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-600 text-white">Dipilih</span>
                 </div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1 truncate">Kerja Sama Orang Tua</h3>
-                <p class="text-xs text-slate-500 truncate">Sinergi Orang Tua &amp; Wali Murid</p>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 leading-snug">Program Kerja Sama Orang Tua/Wali Murid</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Sinergi Madrasah &amp; Orang Tua</p>
               </div>
             </div>
-            <div class="px-3 py-1.5 rounded-2xl bg-sky-50 border border-sky-100 text-center shrink-0">
-              <p class="text-base font-extrabold text-sky-700 leading-none">15</p>
-              <p class="text-[10px] font-semibold text-sky-600 mt-0.5">Item</p>
+            <div class="px-3.5 py-2 rounded-2xl bg-white/95 border border-sky-200/80 text-center shrink-0 shadow-xs">
+              <p class="text-lg font-extrabold text-sky-700 leading-none">15</p>
+              <p class="text-[10px] font-bold text-sky-600/80 mt-0.5">Program</p>
             </div>
           </div>
 
-          <div class="relative mt-4 pt-3.5 border-t border-slate-100 space-y-2">
+          <div class="relative mt-5 pt-3.5 border-t border-sky-200/50 space-y-2 w-full">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-600">Progres Respon Orang Tua</span>
-              <span id="pillarProgressOT" class="font-bold text-sky-700">0 / 15</span>
+              <span class="font-bold text-slate-600">Progres Respon Program</span>
+              <span id="pillarProgressOT" class="font-extrabold text-sky-700">0 / 15</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-white/90 border border-sky-100 overflow-hidden p-0.5">
               <div id="pillarBarOT" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
@@ -463,9 +500,9 @@
     </section>
 
     <!-- ===================== BAR FILTER & PENCARIAN ===================== -->
-    <section id="daftar-program" class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-5 shadow-card space-y-4">
+    <section id="daftar-program" class="bg-white/92 backdrop-blur-md rounded-3xl border border-brand-200/60 p-4 sm:p-5 shadow-soft space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Tab Kategori (Angka Terpisah di Pill Badge + Shape Geometris tanpa A./B.) -->
+        <!-- Tab Kategori (Angka Terpisah di Pill Badge + Diksi Seragam) -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button type="button" data-cat="ALL" class="cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
@@ -474,24 +511,24 @@
           </button>
 
           <button type="button" data-cat="GTK" class="cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
-            <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-brand-500 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-emerald-400 shrink-0"></span>
             <span>Program GTK</span>
             <span class="cat-count px-2 py-0.5 rounded-full text-[11px] font-extrabold">48</span>
           </button>
 
           <button type="button" data-cat="OT" class="cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
-            <span>Kerja Sama Orang Tua</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+            <span>Program Kerja Sama Orang Tua/Wali Murid</span>
             <span class="cat-count px-2 py-0.5 rounded-full text-[11px] font-extrabold">15</span>
           </button>
         </div>
 
         <!-- Pencarian -->
-        <div class="relative w-full lg:max-w-xs">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="relative w-full lg:max-w-xs shrink-0">
+          <svg class="w-4 h-4 text-brand-600/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <input id="searchInput" type="text" placeholder="Cari program, kode, catatan..." class="w-full pl-10 pr-9 py-2.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 transition" />
+          <input id="searchInput" type="text" placeholder="Cari program, kode, catatan..." class="w-full pl-10 pr-9 py-2.5 bg-brand-50/50 border border-brand-200/70 rounded-xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 transition" />
           <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
@@ -499,40 +536,43 @@
       </div>
 
       <!-- Status Pills & Collapse Control -->
-      <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="statusFilterBar">
-          <button type="button" data-status="ALL" class="status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition">Semua Status</button>
-          <button type="button" data-status="Belum Direspon" class="status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 transition">Belum Direspon</button>
-          <button type="button" data-status="Disetujui" class="status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 transition">Disetujui</button>
-          <button type="button" data-status="Ditangguhkan" class="status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 transition">Ditangguhkan</button>
-          <button type="button" data-status="Ditolak" class="status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 transition">Ditolak</button>
+          <button type="button" data-status="ALL" class="status-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Semua Status</button>
+          <button type="button" data-status="Belum Direspon" class="status-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Belum Direspon</button>
+          <button type="button" data-status="Disetujui" class="status-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Disetujui</button>
+          <button type="button" data-status="Ditangguhkan" class="status-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Ditangguhkan</button>
+          <button type="button" data-status="Ditolak" class="status-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Ditolak</button>
         </div>
 
-        <button id="btnToggleAll" type="button" class="self-start sm:self-auto shrink-0 text-xs font-bold text-brand-700 hover:text-brand-800 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100/70 transition">
-          Tutup Semua Klaster
-        </button>
+        <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <button id="btnToggleAll" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-white bg-brand-50 hover:bg-brand-600 border border-brand-200/80 hover:border-brand-600 px-3.5 py-1.5 rounded-xl transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+            <span id="toggleAllText">Buka Semua Klaster</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ===================== DAFTAR PROGRAM ===================== -->
-    <section id="programContainer" class="space-y-5">
+    <!-- ===================== DAFTAR KLASTER & PROGRAM (BENTO GRID INTERAKTIF) ===================== -->
+    <section id="programContainer" class="space-y-7">
       <!-- Rendered dynamically via JS -->
     </section>
   </main>
 
   <!-- ===================== FOOTER RESMI ===================== -->
-  <footer class="mt-auto bg-gradient-to-br from-[#082c2d] via-[#0c3d3f] to-[#0a2533] text-slate-200 border-t border-brand-800">
+  <footer class="mt-auto bg-gradient-to-br from-[#072a2c] via-[#0c3f42] to-[#0b2a42] text-slate-200 border-t border-brand-700/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <p class="text-xs sm:text-sm font-bold text-white tracking-tight">
+          <p class="text-xs sm:text-sm font-extrabold text-white tracking-tight">
             Created by &copy; Divisi Layanan Pendidikan dan Program
           </p>
-          <p class="text-xs sm:text-sm font-semibold text-brand-200">
+          <p class="text-xs sm:text-sm font-bold text-emerald-300">
             Lembaga Pendidikan (LP) Nurul Insani
           </p>
-          <p class="text-xs text-slate-300/85 leading-relaxed flex items-start gap-2 pt-0.5">
-            <svg class="w-4 h-4 text-brand-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <p class="text-xs text-slate-300/90 leading-relaxed flex items-start gap-2 pt-0.5">
+            <svg class="w-4 h-4 text-amber-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
@@ -540,7 +580,7 @@
           </p>
         </div>
 
-        <a href="#top" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white w-fit transition shrink-0">
+        <a href="#top" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white w-fit transition shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
           </svg>
@@ -550,10 +590,10 @@
     </div>
   </footer>
 
-  <!-- ===================== NOTIFICATION DRAWER (GAYA THREADS / INSTAGRAM) ===================== -->
-  <div id="notifBackdrop" class="fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-200"></div>
+  <!-- ===================== NOTIFICATION DRAWER ===================== -->
+  <div id="notifBackdrop" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-200"></div>
   <aside id="notifDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+    <div class="px-5 py-4 bg-gradient-to-r from-brand-50 via-white to-sky-50 border-b border-slate-200 flex items-center justify-between gap-3">
       <div class="min-w-0">
         <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
           Notifikasi Aktivitas
@@ -561,7 +601,7 @@
         </h2>
         <p class="text-xs text-slate-500 mt-0.5">Aktivitas pembaruan respon rancangan program</p>
       </div>
-      <button id="btnCloseNotif" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+      <button id="btnCloseNotif" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-200/60 flex items-center justify-center text-slate-500 shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
     </div>
@@ -584,13 +624,13 @@
   <!-- ===================== MODAL RIWAYAT PERUBAHAN ===================== -->
   <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
+      <div class="px-5 py-4 bg-gradient-to-r from-brand-50 via-white to-sky-50 border-b border-slate-200 flex items-start justify-between gap-3">
         <div>
-          <span id="historyCode" class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-brand-50 text-brand-700 mb-1.5"></span>
+          <span id="historyCode" class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-brand-600 text-white mb-1.5"></span>
           <h3 id="historyTitle" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug"></h3>
           <p id="historySubtitle" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
-        <button id="btnCloseHistory" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+        <button id="btnCloseHistory" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-200/60 flex items-center justify-center text-slate-500 shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -603,10 +643,9 @@
   <!-- ===================== MODAL RESET TINDAKAN (KONFIRMASI 2 LANGKAH) ===================== -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <!-- Header Modal Reset -->
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+      <div class="px-5 py-4 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -616,7 +655,7 @@
             <p id="resetStepLabel" class="text-[11px] font-semibold text-rose-600">Konfirmasi Langkah 1 dari 2</p>
           </div>
         </div>
-        <button id="btnCloseReset" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700">
+        <button id="btnCloseReset" type="button" class="w-8 h-8 rounded-xl hover:bg-rose-100/80 flex items-center justify-center text-slate-400 hover:text-slate-700">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -627,7 +666,7 @@
         <div id="resetBar2" class="h-1.5 flex-1 rounded-full bg-slate-200 transition-colors"></div>
       </div>
 
-      <!-- Langkah 1: Tinjauan Data yang Akan Direset -->
+      <!-- Langkah 1 -->
       <div id="resetStep1" class="p-5 space-y-4">
         <p class="text-xs text-slate-600 leading-relaxed">
           Anda akan mereset status dan catatan pada program berikut sehingga kembali ke status <strong>Belum Direspon</strong>:
@@ -652,7 +691,7 @@
         </div>
       </div>
 
-      <!-- Langkah 2: Verifikasi Akhir (Centang + Eksekusi) -->
+      <!-- Langkah 2 -->
       <div id="resetStep2" class="hidden p-5 space-y-4">
         <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 text-xs text-rose-800 leading-relaxed space-y-1">
           <p class="font-bold">Perhatian — Konfirmasi Akhir</p>
@@ -699,7 +738,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. KONFIGURASI ASET MEDIA (TINGGAL ISI SAAT LOGO & FOTO GEDUNG SIAP)
+    // 1. KONFIGURASI ASET MEDIA (SESUAIKAN NAMA FILE DI REPOSITORI GITHUB ANDA)
     // =========================================================================
     const MEDIA_CONFIG = {
       logoUrl: "logo.png",
@@ -709,16 +748,24 @@
     function applyMediaAssets() {
       if (MEDIA_CONFIG.logoUrl) {
         const slot = document.getElementById("headerLogoSlot");
-        slot.className = "w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-xs";
-        slot.innerHTML = `<img src="${MEDIA_CONFIG.logoUrl}" alt="Logo LP Nurul Insani" class="w-full h-full object-contain" />`;
+        const img = new Image();
+        img.onload = () => {
+          slot.className = "w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border border-brand-200/80 flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-xs";
+          slot.innerHTML = `<img src="${MEDIA_CONFIG.logoUrl}" alt="Logo LP Nurul Insani" class="w-full h-full object-contain" />`;
+        };
+        img.src = MEDIA_CONFIG.logoUrl;
       }
       if (MEDIA_CONFIG.buildingPhotoUrl) {
         const slot = document.getElementById("buildingPhotoSlot");
-        slot.className = "w-full h-full relative";
-        slot.innerHTML = `
-          <img src="${MEDIA_CONFIG.buildingPhotoUrl}" alt="Gedung LP Nurul Insani" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"></div>
-        `;
+        const img = new Image();
+        img.onload = () => {
+          slot.className = "w-full h-full relative";
+          slot.innerHTML = `
+            <img src="${MEDIA_CONFIG.buildingPhotoUrl}" alt="Gedung LP Nurul Insani" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+          `;
+        };
+        img.src = MEDIA_CONFIG.buildingPhotoUrl;
       }
     }
 
@@ -739,89 +786,95 @@
     const db = getFirestore(app);
 
     // =========================================================================
-    // 3. MASTER DATA: 63 UNIT PROGRAM (KLASTER & PENOMORAN TERPISAH BERSIH)
+    // 3. MASTER DATA: 63 UNIT PROGRAM (DIKSI SERAGAM)
     // =========================================================================
+    const CAT_LABELS = {
+      GTK: "Program GTK",
+      OT: "Program Kerja Sama Orang Tua/Wali Murid"
+    };
+
     const PROGRAMS = [
       // --- PROGRAM GTK (48 Program) ---
-      { id: "GTK-1",   cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C1",  clusterNum: "01", clusterTitle: "Sistem Penerimaan Murid Baru (SPMB)", subGroup: "", name: "Sistem Penerimaan Murid Baru (SPMB)" },
-      { id: "GTK-2",   cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C2",  clusterNum: "02", clusterTitle: "Pendampingan Program Kejar/Lomba/Olimpiade", subGroup: "", name: "Pendampingan Program Kejar/Lomba/Olimpiade" },
+      { id: "GTK-1",   cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C1",  clusterNum: "01", clusterTitle: "Sistem Penerimaan Murid Baru (SPMB)", subGroup: "", name: "Sistem Penerimaan Murid Baru (SPMB)" },
+      { id: "GTK-2",   cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C2",  clusterNum: "02", clusterTitle: "Pendampingan Program Kejar/Lomba/Olimpiade", subGroup: "", name: "Pendampingan Program Kejar/Lomba/Olimpiade" },
 
-      { id: "GTK-3a",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C3",  clusterNum: "03", clusterTitle: "Penguatan Identitas Lembaga", subGroup: "", name: "Foto Anak dan GTK" },
-      { id: "GTK-3b",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C3",  clusterNum: "03", clusterTitle: "Penguatan Identitas Lembaga", subGroup: "", name: "Pengadaan Seragam GTK" },
+      { id: "GTK-3a",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C3",  clusterNum: "03", clusterTitle: "Penguatan Identitas Lembaga", subGroup: "", name: "Foto Anak dan GTK" },
+      { id: "GTK-3b",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C3",  clusterNum: "03", clusterTitle: "Penguatan Identitas Lembaga", subGroup: "", name: "Pengadaan Seragam GTK" },
 
-      { id: "GTK-4a1", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian Madrasah", name: "Akreditasi Madrasah" },
-      { id: "GTK-4a2", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian Madrasah", name: "Penilaian Kinerja Kepala Madrasah (PKKM)" },
-      { id: "GTK-4a3", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian Madrasah", name: "Uji Publik Kurikulum" },
-      { id: "GTK-4b1", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian GTK", name: "Supervisi GTK" },
-      { id: "GTK-4b2", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian GTK", name: "Coaching dan Pendampingan GTK" },
-      { id: "GTK-4b3", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian GTK", name: "Asesmen Kompetensi Guru dan Tenaga Kependidikan (AKGTK)" },
+      { id: "GTK-4a1", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian Madrasah", name: "Akreditasi Madrasah" },
+      { id: "GTK-4a2", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian Madrasah", name: "Penilaian Kinerja Kepala Madrasah (PKKM)" },
+      { id: "GTK-4a3", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian Madrasah", name: "Uji Publik Kurikulum" },
+      { id: "GTK-4b1", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian GTK", name: "Supervisi GTK" },
+      { id: "GTK-4b2", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian GTK", name: "Coaching dan Pendampingan GTK" },
+      { id: "GTK-4b3", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C4",  clusterNum: "04", clusterTitle: "Penilaian", subGroup: "Penilaian GTK", name: "Asesmen Kompetensi Guru dan Tenaga Kependidikan (AKGTK)" },
 
-      { id: "GTK-5a",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Rapat Rutin" },
-      { id: "GTK-5b",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Ziarah Rutin" },
-      { id: "GTK-5c",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Pengajian Rutin dan Majelis Salawat" },
-      { id: "GTK-5d",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Muqodaman/Tadarus Rutin" },
-      { id: "GTK-5e",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Tarhib Ramadan GTK" },
-      { id: "GTK-5f",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Buka Puasa Bersama GTK" },
-      { id: "GTK-5g",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Olahraga Rutin" },
-      { id: "GTK-5h",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Medical Check Up GTK" },
-      { id: "GTK-5i",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Kegiatan Silaturahmi GTK" },
-      { id: "GTK-5j",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Outbound/Rekreasi" },
-      { id: "GTK-5k",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Rapat Kerja (Raker) GTK" },
+      { id: "GTK-5a",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Rapat Rutin" },
+      { id: "GTK-5b",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Ziarah Rutin" },
+      { id: "GTK-5c",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Pengajian Rutin dan Majelis Salawat" },
+      { id: "GTK-5d",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Muqodaman/Tadarus Rutin" },
+      { id: "GTK-5e",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Tarhib Ramadan GTK" },
+      { id: "GTK-5f",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Buka Puasa Bersama GTK" },
+      { id: "GTK-5g",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Olahraga Rutin" },
+      { id: "GTK-5h",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Medical Check Up GTK" },
+      { id: "GTK-5i",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Kegiatan Silaturahmi GTK" },
+      { id: "GTK-5j",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Outbound/Rekreasi" },
+      { id: "GTK-5k",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C5",  clusterNum: "05", clusterTitle: "Penguatan Karakter dan Budaya Kerja", subGroup: "", name: "Rapat Kerja (Raker) GTK" },
 
-      { id: "GTK-6a",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C6",  clusterNum: "06", clusterTitle: "Rekrutmen Pegawai", subGroup: "", name: "Rekrutmen GTK Tetap" },
-      { id: "GTK-6b",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C6",  clusterNum: "06", clusterTitle: "Rekrutmen Pegawai", subGroup: "", name: "Rekrutmen GTK Pengganti" },
+      { id: "GTK-6a",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C6",  clusterNum: "06", clusterTitle: "Rekrutmen Pegawai", subGroup: "", name: "Rekrutmen GTK Tetap" },
+      { id: "GTK-6b",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C6",  clusterNum: "06", clusterTitle: "Rekrutmen Pegawai", subGroup: "", name: "Rekrutmen GTK Pengganti" },
 
-      { id: "GTK-7a",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C7",  clusterNum: "07", clusterTitle: "Apresiasi dan Semarak GTK", subGroup: "", name: "Peringatan Hari Guru Nasional - Pekan Apresiasi GTK" },
-      { id: "GTK-7b",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C7",  clusterNum: "07", clusterTitle: "Apresiasi dan Semarak GTK", subGroup: "", name: "Peringatan Hari Kemerdekaan" },
-      { id: "GTK-7c",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C7",  clusterNum: "07", clusterTitle: "Apresiasi dan Semarak GTK", subGroup: "", name: "Pembagian Parsel Lebaran" },
+      { id: "GTK-7a",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C7",  clusterNum: "07", clusterTitle: "Apresiasi dan Semarak GTK", subGroup: "", name: "Peringatan Hari Guru Nasional - Pekan Apresiasi GTK" },
+      { id: "GTK-7b",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C7",  clusterNum: "07", clusterTitle: "Apresiasi dan Semarak GTK", subGroup: "", name: "Peringatan Hari Kemerdekaan" },
+      { id: "GTK-7c",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C7",  clusterNum: "07", clusterTitle: "Apresiasi dan Semarak GTK", subGroup: "", name: "Pembagian Parsel Lebaran" },
 
-      { id: "GTK-8a",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Penyusunan RKT/RKM/RKAM" },
-      { id: "GTK-8b",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Evaluasi Visi-Misi" },
-      { id: "GTK-8c",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Sosialisasi Visi-Misi" },
-      { id: "GTK-8d",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Rapat Evaluasi Program Triwulan" },
+      { id: "GTK-8a",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Penyusunan RKT/RKM/RKAM" },
+      { id: "GTK-8b",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Evaluasi Visi-Misi" },
+      { id: "GTK-8c",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Sosialisasi Visi-Misi" },
+      { id: "GTK-8d",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C8",  clusterNum: "08", clusterTitle: "Pengembangan Manajemen Madrasah", subGroup: "", name: "Rapat Evaluasi Program Triwulan" },
 
-      { id: "GTK-9a1", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Pengembangan Entrepreneur School" },
-      { id: "GTK-9a2", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Pertolongan Pertama pada Kecelakaan (P3K) dan Kebencanaan" },
-      { id: "GTK-9a3", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Disiplin Positif dan Madrasah Ramah Anak" },
-      { id: "GTK-9a4", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Anti Perundungan dan Kekerasan Seksual" },
-      { id: "GTK-9a5", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Tahsin" },
-      { id: "GTK-9b",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Educator Revolution Training (ERT)" },
-      { id: "GTK-9c",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Educator Upgrading Training (EUT)" },
-      { id: "GTK-9d",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "In House Training (IHT), Lokakarya, dan Focus Group Discussion (FGD)" },
-      { id: "GTK-9e",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Berbagi Praktik Baik" },
-      { id: "GTK-9f",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Pelatihan Eksternal" },
-      { id: "GTK-9g",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Pelatihan Mandiri" },
-      { id: "GTK-9h",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Kelompok Kerja Kepala Madrasah Ibtidaiyah (KKMI)" },
-      { id: "GTK-9i",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Kelompok Kerja Kepala Sekolah (K3S)" },
-      { id: "GTK-9j",  cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Kelompok Kerja Guru (KKG)" },
+      { id: "GTK-9a1", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Pengembangan Entrepreneur School" },
+      { id: "GTK-9a2", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Pertolongan Pertama pada Kecelakaan (P3K) dan Kebencanaan" },
+      { id: "GTK-9a3", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Disiplin Positif dan Madrasah Ramah Anak" },
+      { id: "GTK-9a4", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Anti Perundungan dan Kekerasan Seksual" },
+      { id: "GTK-9a5", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan Wajib", name: "Pelatihan Tahsin" },
+      { id: "GTK-9b",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Educator Revolution Training (ERT)" },
+      { id: "GTK-9c",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Educator Upgrading Training (EUT)" },
+      { id: "GTK-9d",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "In House Training (IHT), Lokakarya, dan Focus Group Discussion (FGD)" },
+      { id: "GTK-9e",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Berbagi Praktik Baik" },
+      { id: "GTK-9f",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Pelatihan Eksternal" },
+      { id: "GTK-9g",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Pelatihan Mandiri" },
+      { id: "GTK-9h",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Kelompok Kerja Kepala Madrasah Ibtidaiyah (KKMI)" },
+      { id: "GTK-9i",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Kelompok Kerja Kepala Sekolah (K3S)" },
+      { id: "GTK-9j",  cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C9",  clusterNum: "09", clusterTitle: "Pelatihan", subGroup: "Pelatihan & Forum Pengembangan", name: "Kelompok Kerja Guru (KKG)" },
 
-      { id: "GTK-10a", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Inspirasi Best Practice Guru" },
-      { id: "GTK-10b", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Inovasi Media Pembelajaran" },
-      { id: "GTK-10c", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Kreasi Video Aksi Nyata" },
-      { id: "GTK-10d", cat: "GTK", catLabel: "Program GTK", clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Mandiri dan Lainnya" },
+      { id: "GTK-10a", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Inspirasi Best Practice Guru" },
+      { id: "GTK-10b", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Inovasi Media Pembelajaran" },
+      { id: "GTK-10c", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Kreasi Video Aksi Nyata" },
+      { id: "GTK-10d", cat: "GTK", catLabel: CAT_LABELS.GTK, clusterId: "GTK-C10", clusterNum: "10", clusterTitle: "Lomba", subGroup: "", name: "Lomba Mandiri dan Lainnya" },
 
-      // --- KERJA SAMA ORANG TUA/WALI MURID (15 Program) ---
-      { id: "OT-1a", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C1", clusterNum: "01", clusterTitle: "Komunikasi dan Edukasi Orang Tua", subGroup: "", name: "Parents' Meeting" },
-      { id: "OT-1b", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C1", clusterNum: "01", clusterTitle: "Komunikasi dan Edukasi Orang Tua", subGroup: "", name: "Seminar Parenting" },
+      // --- PROGRAM KERJA SAMA ORANG TUA/WALI MURID (15 Program) ---
+      { id: "OT-1a", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C1", clusterNum: "01", clusterTitle: "Komunikasi dan Edukasi Orang Tua", subGroup: "", name: "Parents' Meeting" },
+      { id: "OT-1b", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C1", clusterNum: "01", clusterTitle: "Komunikasi dan Edukasi Orang Tua", subGroup: "", name: "Seminar Parenting" },
 
-      { id: "OT-2a", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C2", clusterNum: "02", clusterTitle: "Layanan Informasi dan Konsultasi", subGroup: "", name: "Pengambilan Rapor" },
-      { id: "OT-2b", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C2", clusterNum: "02", clusterTitle: "Layanan Informasi dan Konsultasi", subGroup: "", name: "Pengambilan Hasil Tes Psikologi" },
-      { id: "OT-2c", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C2", clusterNum: "02", clusterTitle: "Layanan Informasi dan Konsultasi", subGroup: "", name: "Konsultasi" },
+      { id: "OT-2a", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C2", clusterNum: "02", clusterTitle: "Layanan Informasi dan Konsultasi", subGroup: "", name: "Pengambilan Rapor" },
+      { id: "OT-2b", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C2", clusterNum: "02", clusterTitle: "Layanan Informasi dan Konsultasi", subGroup: "", name: "Pengambilan Hasil Tes Psikologi" },
+      { id: "OT-2c", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C2", clusterNum: "02", clusterTitle: "Layanan Informasi dan Konsultasi", subGroup: "", name: "Konsultasi" },
 
-      { id: "OT-3a", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Medical Check Up Orang Tua" },
-      { id: "OT-3b", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Pengajian Rutin" },
-      { id: "OT-3c", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Tadarus" },
-      { id: "OT-3d", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Olahraga Bersama" },
-      { id: "OT-3e", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Orang Tua Mengajar" },
-      { id: "OT-3f", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Puncak Acara Semarak Ramadan Insani (Seri)" },
+      { id: "OT-3a", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Medical Check Up Orang Tua" },
+      { id: "OT-3b", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Pengajian Rutin" },
+      { id: "OT-3c", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Tadarus" },
+      { id: "OT-3d", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Olahraga Bersama" },
+      { id: "OT-3e", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Orang Tua Mengajar" },
+      { id: "OT-3f", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C3", clusterNum: "03", clusterTitle: "Partisipasi dan Kolaborasi Orang Tua", subGroup: "", name: "Puncak Acara Semarak Ramadan Insani (Seri)" },
 
-      { id: "OT-4a", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Pembentukan Komite" },
-      { id: "OT-4b", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Pengisian Survei Kepuasan" },
-      { id: "OT-4c", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Evaluasi Visi-Misi" },
-      { id: "OT-4d", cat: "OT", catLabel: "Kerja Sama Orang Tua", clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Sosialisasi Visi-Misi" }
+      { id: "OT-4a", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Pembentukan Komite" },
+      { id: "OT-4b", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Pengisian Survei Kepuasan" },
+      { id: "OT-4c", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Evaluasi Visi-Misi" },
+      { id: "OT-4d", cat: "OT", catLabel: CAT_LABELS.OT, clusterId: "OT-C4", clusterNum: "04", clusterTitle: "Sinergi Kelembagaan dan Pengembangan Madrasah", subGroup: "", name: "Sosialisasi Visi-Misi" }
     ];
 
     const PROGRAM_MAP = new Map(PROGRAMS.map(p => [p.id, p]));
+    const ALL_CLUSTER_IDS = [...new Set(PROGRAMS.map(p => p.clusterId))];
     const DONUT_CIRCUMFERENCE = 2 * Math.PI * 54;
 
     // =========================================================================
@@ -841,7 +894,8 @@
       activeStatus: "ALL",
       searchQuery: "",
       notifFilter: "ALL",
-      collapsedClusters: new Set(),
+      // Default: tampilan Bento Grid ringkas (tertutup rapi 2 kolom, klik klaster langsung melebar penuh)
+      collapsedClusters: new Set(ALL_CLUSTER_IDS),
       drafts: new Map(),
       savingIds: new Set(),
       initialNotifLoaded: false,
@@ -863,6 +917,16 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function normalizeCategoryDisplay(raw = "", programId = "") {
+      if (programId && PROGRAM_MAP.has(programId)) {
+        return PROGRAM_MAP.get(programId).catLabel;
+      }
+      const cleaned = String(raw || "").replace(/^[AB]\.\s*/, "").trim();
+      if (cleaned.toLowerCase().includes("orang tua")) return CAT_LABELS.OT;
+      if (cleaned.toLowerCase().includes("gtk")) return CAT_LABELS.GTK;
+      return cleaned || CAT_LABELS.GTK;
     }
 
     function formatRelativeTime(ms) {
@@ -895,21 +959,21 @@
           return {
             badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
             dot: "bg-emerald-500",
-            btnActive: "bg-emerald-600 text-white border-emerald-600 shadow-xs",
+            btnActive: "bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-600 shadow-xs",
             btnIdle: "bg-white text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50/70"
           };
         case "Ditangguhkan":
           return {
             badge: "bg-amber-50 text-amber-700 border-amber-200",
             dot: "bg-amber-400",
-            btnActive: "bg-amber-500 text-white border-amber-500 shadow-xs",
+            btnActive: "bg-gradient-to-r from-amber-500 to-orange-500 text-white border-amber-500 shadow-xs",
             btnIdle: "bg-white text-slate-600 border-slate-200 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50/70"
           };
         case "Ditolak":
           return {
             badge: "bg-rose-50 text-rose-700 border-rose-200",
             dot: "bg-rose-500",
-            btnActive: "bg-rose-600 text-white border-rose-600 shadow-xs",
+            btnActive: "bg-gradient-to-r from-rose-600 to-pink-600 text-white border-rose-600 shadow-xs",
             btnIdle: "bg-white text-slate-600 border-slate-200 hover:border-rose-400 hover:text-rose-700 hover:bg-rose-50/70"
           };
         case "Direset":
@@ -974,7 +1038,7 @@
     }
 
     // =========================================================================
-    // 7. RENDER REKAP STATISTIK, DIAGRAM DONUT & 2 PILAR UTAMA
+    // 7. RENDER REKAP STATISTIK, DIAGRAM DONUT & 2 BIDANG UTAMA
     // =========================================================================
     function renderStats() {
       let approved = 0, deferred = 0, rejected = 0;
@@ -997,7 +1061,6 @@
       const unanswered = total - answered;
       const pctTotal = Math.round((answered / total) * 100);
 
-      // Update Kartu Angka
       document.getElementById("statApproved").textContent = approved;
       document.getElementById("statDeferred").textContent = deferred;
       document.getElementById("statRejected").textContent = rejected;
@@ -1028,7 +1091,6 @@
       document.getElementById("pctRejected").textContent = `${Math.round((rejected / total) * 100)}%`;
       document.getElementById("pctUnanswered").textContent = `${Math.round((unanswered / total) * 100)}%`;
 
-      // Update Kartu 2 Pilar Utama
       document.getElementById("pillarProgressGTK").textContent = `${gtkAnswered} / 48`;
       document.getElementById("pillarBarGTK").style.width = `${(gtkAnswered / 48) * 100}%`;
 
@@ -1036,8 +1098,17 @@
       document.getElementById("pillarBarOT").style.width = `${(otAnswered / 15) * 100}%`;
     }
 
+    function syncToggleAllButton() {
+      const label = document.getElementById("toggleAllText");
+      if (state.collapsedClusters.size === 0) {
+        label.textContent = "Tutup Semua Klaster";
+      } else {
+        label.textContent = "Buka Semua Klaster";
+      }
+    }
+
     // =========================================================================
-    // 8. RENDER KARTU PROGRAM & KLASTER BERTINGKAT
+    // 8. RENDER KARTU PROGRAM & BENTO GRID KLASTER INTERAKTIF
     // =========================================================================
     function buildProgramCardHTML(p) {
       const saved = state.responses[p.id];
@@ -1104,7 +1175,7 @@
       ` : "";
 
       const editorHtml = isEditing ? `
-        <div class="mt-3.5 pt-3.5 border-t border-brand-100 bg-brand-50/50 -mx-4 -mb-4 px-4 pb-4 rounded-b-2xl space-y-2.5">
+        <div class="mt-3.5 pt-3.5 border-t border-brand-100 bg-gradient-to-br from-brand-50/80 to-sky-50/50 -mx-4 -mb-4 px-4 pb-4 rounded-b-2xl space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-1">
             <label class="text-xs font-bold text-slate-800">
               Catatan untuk status <span class="text-brand-700 underline">${draft.status}</span> <span class="font-normal text-slate-400">(opsional)</span>
@@ -1124,7 +1195,7 @@
             <button type="button" data-action="cancel-draft" data-id="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition" ${isSaving ? "disabled" : ""}>
               Batal
             </button>
-            <button type="button" data-action="save-response" data-id="${p.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition disabled:opacity-60" ${isSaving ? "disabled" : ""}>
+            <button type="button" data-action="save-response" data-id="${p.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white shadow-xs transition disabled:opacity-60" ${isSaving ? "disabled" : ""}>
               ${isSaving ? "Menyimpan..." : (saved ? "Simpan Perubahan" : "Simpan Respon")}
             </button>
           </div>
@@ -1132,12 +1203,12 @@
       ` : "";
 
       return `
-        <div id="card-${p.id}" class="program-card bg-white rounded-2xl border ${isEditing ? "border-brand-500 ring-2 ring-brand-500/15 shadow-card" : "border-slate-200/85 hover:border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.025)]"} p-4 transition">
+        <div id="card-${p.id}" class="program-card bg-white rounded-2xl border ${isEditing ? "border-brand-500 ring-2 ring-brand-500/15 shadow-card" : "border-slate-200/90 hover:border-brand-300 shadow-xs"} p-4 transition">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
             <!-- Info Program -->
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide ${isGTK ? "bg-brand-50 text-brand-700" : "bg-sky-50 text-sky-700"}">${p.id}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide ${isGTK ? "bg-brand-50 text-brand-700 border border-brand-200/70" : "bg-sky-50 text-sky-700 border border-sky-200/70"}">${p.id}</span>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusStyle.badge}">
                   <span class="w-1.5 h-1.5 rounded-full ${statusStyle.dot}"></span>
                   ${currentStatus}
@@ -1149,7 +1220,7 @@
               <h4 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(p.name)}</h4>
             </div>
 
-            <!-- 3 Tombol Tindakan (Grid 3 Kolom di HP, Flex Rapi di Desktop) -->
+            <!-- 3 Tombol Tindakan -->
             <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 shrink-0 w-full lg:w-auto">
               ${buttonsHtml}
             </div>
@@ -1173,6 +1244,7 @@
     function renderPrograms() {
       const container = document.getElementById("programContainer");
       const q = state.searchQuery.trim().toLowerCase();
+      const autoExpand = Boolean(q) || state.activeStatus !== "ALL";
 
       const filtered = PROGRAMS.filter(p => {
         if (state.activeCat !== "ALL" && p.cat !== state.activeCat) return false;
@@ -1188,8 +1260,8 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-2 shadow-card">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+          <div class="bg-white/95 rounded-3xl border border-brand-200/60 p-10 text-center space-y-2 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 mx-auto flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
             </div>
             <h3 class="text-sm font-extrabold text-slate-800">Tidak ada program yang sesuai filter</h3>
@@ -1199,95 +1271,195 @@
         return;
       }
 
-      const clustersMap = new Map();
+      // Kelompokkan per Bidang (GTK & OT) -> Klaster
+      const domains = [
+        { key: "GTK", label: CAT_LABELS.GTK, subtitle: "Pengembangan, penilaian, dan penguatan kapasitas guru & tenaga kependidikan", clusters: new Map() },
+        { key: "OT",  label: CAT_LABELS.OT,  subtitle: "Komunikasi, layanan informasi, partisipasi, dan sinergi kelembagaan", clusters: new Map() }
+      ];
+      const domainByKey = new Map(domains.map(d => [d.key, d]));
+
       for (const p of filtered) {
-        if (!clustersMap.has(p.clusterId)) {
-          clustersMap.set(p.clusterId, {
+        const dom = domainByKey.get(p.cat);
+        if (!dom.clusters.has(p.clusterId)) {
+          dom.clusters.set(p.clusterId, {
             clusterId: p.clusterId,
             cat: p.cat,
-            catLabel: p.catLabel,
             clusterNum: p.clusterNum,
             clusterTitle: p.clusterTitle,
             items: []
           });
         }
-        clustersMap.get(p.clusterId).items.push(p);
+        dom.clusters.get(p.clusterId).items.push(p);
       }
 
       let html = "";
-      let lastCat = null;
 
-      for (const cluster of clustersMap.values()) {
-        const isGTK = cluster.cat === "GTK";
+      for (const dom of domains) {
+        if (dom.clusters.size === 0) continue;
+        const isGTK = dom.key === "GTK";
+        const domItemsCount = [...dom.clusters.values()].reduce((acc, c) => acc + c.items.length, 0);
+        const domAnsweredCount = [...dom.clusters.values()].reduce(
+          (acc, c) => acc + c.items.filter(i => Boolean(state.responses[i.id]?.status)).length,
+          0
+        );
 
-        // Pembatas Banner Bidang Besar yang Jelas & Visual
-        if (cluster.cat !== lastCat) {
-          lastCat = cluster.cat;
-          html += `
-            <div class="pt-2 flex items-center gap-3">
-              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl ${isGTK ? "bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-glow" : "bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-md"}">
-                <span class="w-2.5 h-2.5 ${isGTK ? "rounded-sm rotate-45 bg-brand-200" : "rounded-full bg-sky-200"}"></span>
-                <span class="text-xs sm:text-sm font-extrabold tracking-wide">${cluster.catLabel}</span>
-              </div>
-              <div class="h-px flex-1 ${isGTK ? "bg-gradient-to-r from-brand-200 to-transparent" : "bg-gradient-to-r from-sky-200 to-transparent"}"></div>
+        let cardsHtml = "";
+        for (const cluster of dom.clusters.values()) {
+          const totalInCluster = cluster.items.length;
+          let approvedC = 0, deferredC = 0, rejectedC = 0;
+          for (const item of cluster.items) {
+            const st = state.responses[item.id]?.status;
+            if (st === "Disetujui") approvedC++;
+            else if (st === "Ditangguhkan") deferredC++;
+            else if (st === "Ditolak") rejectedC++;
+          }
+          const answeredInCluster = approvedC + deferredC + rejectedC;
+          const pctCluster = Math.round((answeredInCluster / totalInCluster) * 100);
+          const isCollapsed = state.collapsedClusters.has(cluster.clusterId) && !autoExpand;
+
+          // Bangun kartu program di dalam klaster saat terbuka
+          let innerHtml = "";
+          if (!isCollapsed) {
+            let lastSub = null;
+            for (const item of cluster.items) {
+              if (item.subGroup && item.subGroup !== lastSub) {
+                lastSub = item.subGroup;
+                innerHtml += `
+                  <div class="pt-2 first:pt-0 pb-1 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${isGTK ? "bg-brand-500" : "bg-sky-500"}"></span>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${isGTK ? "text-brand-800" : "text-sky-800"}">${escapeHtml(item.subGroup)}</span>
+                    <div class="h-px flex-1 ${isGTK ? "bg-brand-200/70" : "bg-sky-200/70"}"></div>
+                  </div>
+                `;
+              }
+              innerHtml += buildProgramCardHTML(item);
+            }
+          }
+
+          // Micro badge status jika sudah ada respon di klaster
+          const miniDotsHtml = answeredInCluster > 0 ? `
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              ${approvedC > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${approvedC} Disetujui</span>` : ""}
+              ${deferredC > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${deferredC} Ditangguhkan</span>` : ""}
+              ${rejectedC > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>${rejectedC} Ditolak</span>` : ""}
+            </div>
+          ` : "";
+
+          // Jika terbuka -> melebar penuh (md:col-span-2); jika tertutup -> Bento Card rapi 2 kolom!
+          cardsHtml += `
+            <div class="${isCollapsed ? "md:col-span-1" : "md:col-span-2"} rounded-2xl bg-white border ${
+              !isCollapsed
+                ? (isGTK ? "border-brand-300 shadow-soft" : "border-sky-300 shadow-soft")
+                : (isGTK ? "border-brand-200/65 hover:border-brand-400 shadow-xs hover:shadow-card" : "border-sky-200/70 hover:border-sky-400 shadow-xs hover:shadow-card")
+            } overflow-hidden transition-all flex flex-col">
+
+              <button type="button" data-action="toggle-cluster" data-cluster="${cluster.clusterId}" class="w-full p-4 sm:p-4.5 text-left transition ${
+                !isCollapsed
+                  ? (isGTK ? "bg-gradient-to-r from-brand-50 via-white to-emerald-50/50" : "bg-gradient-to-r from-sky-50 via-white to-indigo-50/50")
+                  : "bg-white hover:bg-slate-50/70"
+              }">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <!-- Shape Nomor Bergradasi Terpisah -->
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 shadow-xs ${
+                      !isCollapsed
+                        ? (isGTK ? "bg-gradient-to-br from-brand-600 to-emerald-600 text-white" : "bg-gradient-to-br from-sky-600 to-indigo-600 text-white")
+                        : (isGTK ? "bg-gradient-to-br from-brand-50 to-emerald-100/80 text-brand-800 border border-brand-200/70" : "bg-gradient-to-br from-sky-50 to-indigo-100/80 text-sky-800 border border-sky-200/70")
+                    }">
+                      ${cluster.clusterNum}
+                    </span>
+
+                    <div class="min-w-0 flex-1">
+                      <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
+                        ${escapeHtml(cluster.clusterTitle)}
+                      </h3>
+                      <p class="text-[11px] font-medium text-slate-500 mt-0.5">
+                        ${answeredInCluster} dari ${totalInCluster} program telah direspon
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Pill Jumlah + Ikon Buka/Tutup -->
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
+                      answeredInCluster === totalInCluster
+                        ? "bg-emerald-100 text-emerald-700"
+                        : (isGTK ? "bg-brand-50 text-brand-700" : "bg-sky-50 text-sky-700")
+                    }">
+                      ${answeredInCluster}/${totalInCluster}
+                    </span>
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center transition ${
+                      !isCollapsed
+                        ? (isGTK ? "bg-brand-600 text-white" : "bg-sky-600 text-white")
+                        : "bg-slate-100 text-slate-500"
+                    }">
+                      <svg class="w-4 h-4 transition-transform duration-200 ${isCollapsed ? "-rotate-90" : ""}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Mini Progress Bar per Klaster -->
+                <div class="mt-3 flex items-center gap-2.5">
+                  <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-500 ${isGTK ? "bg-gradient-to-r from-brand-500 to-emerald-500" : "bg-gradient-to-r from-sky-500 to-indigo-500"}" style="width: ${pctCluster}%"></div>
+                  </div>
+                  <span class="text-[10px] font-extrabold ${isGTK ? "text-brand-700" : "text-sky-700"} w-8 text-right">${pctCluster}%</span>
+                </div>
+
+                ${miniDotsHtml}
+              </button>
+
+              ${!isCollapsed ? `
+                <div class="p-3 sm:p-4 ${isGTK ? "bg-brand-50/40 border-t border-brand-100" : "bg-sky-50/40 border-t border-sky-100"} space-y-2.5">
+                  ${innerHtml}
+                </div>
+              ` : ""}
             </div>
           `;
         }
 
-        const totalInCluster = cluster.items.length;
-        const answeredInCluster = cluster.items.filter(i => Boolean(state.responses[i.id]?.status)).length;
-        const isCollapsed = state.collapsedClusters.has(cluster.clusterId) && !q;
-
-        // Bangun kartu & sub-kelompok bersih (tanpa a. / b.)
-        let innerHtml = "";
-        let lastSub = null;
-        for (const item of cluster.items) {
-          if (item.subGroup && item.subGroup !== lastSub) {
-            lastSub = item.subGroup;
-            innerHtml += `
-              <div class="pt-2 first:pt-0 pb-1 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full ${isGTK ? "bg-brand-500" : "bg-sky-500"}"></span>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider ${isGTK ? "text-brand-800" : "text-sky-800"}">${escapeHtml(item.subGroup)}</span>
-                <div class="h-px flex-1 bg-slate-200/80"></div>
-              </div>
-            `;
-          }
-          innerHtml += buildProgramCardHTML(item);
-        }
-
-        // Klaster dengan Shape Nomor Terpisah yang Rapi
+        // Bungkus tiap Bidang Besar dalam Frame Berwarna Lembut & Header Gradien Hidup
         html += `
-          <div class="bg-white rounded-3xl border border-slate-200/85 overflow-hidden shadow-card">
-            <button type="button" data-action="toggle-cluster" data-cluster="${cluster.clusterId}" class="w-full px-4 sm:px-5 py-4 bg-white hover:bg-slate-50/70 flex items-center justify-between gap-3 text-left transition">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <!-- Shape Nomor Terpisah dari Nama Klaster -->
-                <span class="w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-extrabold shrink-0 border ${isGTK ? "bg-brand-50 text-brand-700 border-brand-100" : "bg-sky-50 text-sky-700 border-sky-100"}">
-                  ${cluster.clusterNum}
+          <div class="rounded-3xl border overflow-hidden shadow-soft ${
+            isGTK
+              ? "bg-gradient-to-b from-brand-50/85 via-white/75 to-emerald-50/50 border-brand-200/75"
+              : "bg-gradient-to-b from-sky-50/85 via-white/75 to-indigo-50/50 border-sky-200/75"
+          }">
+            <!-- Banner Header Bidang -->
+            <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-white ${
+              isGTK
+                ? "bg-gradient-to-r from-[#0d4d4f] via-[#156868] to-[#117a6b]"
+                : "bg-gradient-to-r from-[#0d4675] via-[#14609e] to-[#37469c]"
+            }">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
+                  <span class="w-2.5 h-2.5 ${isGTK ? "rounded-sm rotate-45 bg-amber-300" : "rounded-full bg-sky-200"}"></span>
                 </span>
                 <div class="min-w-0">
-                  <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">${escapeHtml(cluster.clusterTitle)}</h3>
-                  <p class="text-[11px] font-medium text-slate-500 mt-0.5">${answeredInCluster} dari ${totalInCluster} program telah direspon</p>
+                  <h3 class="text-sm sm:text-base font-extrabold tracking-tight leading-snug">${dom.label}</h3>
+                  <p class="text-[11px] text-white/80 truncate">${dom.subtitle}</p>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${answeredInCluster === totalInCluster ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}">
-                  ${answeredInCluster}/${totalInCluster}
-                </span>
-                <span class="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400">
-                  <svg class="w-4 h-4 transition-transform duration-200 ${isCollapsed ? "-rotate-90" : ""}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </span>
+
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 text-[11px] font-bold w-fit shrink-0">
+                <span>${dom.clusters.size} Klaster</span>
+                <span class="opacity-50">&bull;</span>
+                <span>${domAnsweredCount}/${domItemsCount} Direspon</span>
               </div>
-            </button>
-            <div class="${isCollapsed ? "hidden" : ""} p-3 sm:p-4 bg-slate-50/70 border-t border-slate-100 space-y-2.5">
-              ${innerHtml}
+            </div>
+
+            <!-- Grid Bento 2 Kolom Klaster -->
+            <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
+              ${cardsHtml}
             </div>
           </div>
         `;
       }
 
       container.innerHTML = html;
+      syncToggleAllButton();
     }
 
     // =========================================================================
@@ -1485,7 +1657,7 @@
     }
 
     // =========================================================================
-    // 11. RENDER NOTIFIKASI LONCENG (GAYA THREADS / INSTAGRAM)
+    // 11. RENDER NOTIFIKASI LONCENG
     // =========================================================================
     function getNotifText(n) {
       if (n.isReset || n.status === "Direset") {
@@ -1523,7 +1695,7 @@
       if (items.length === 0) {
         listEl.innerHTML = `
           <div class="p-10 text-center space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-500 mx-auto flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
             </div>
             <p class="text-sm font-bold text-slate-700">${state.notifFilter === "UNREAD" ? "Semua notifikasi sudah dibaca" : "Belum ada aktivitas"}</p>
@@ -1536,13 +1708,14 @@
       listEl.innerHTML = items.map(n => {
         const isUnread = !state.readIds.has(n.id);
         const st = getStatusStyle(n.status);
+        const catDisplay = normalizeCategoryDisplay(n.category, n.programId);
         return `
           <button
             type="button"
             data-action="click-notif"
             data-nid="${n.id}"
             data-pid="${n.programId}"
-            class="w-full text-left px-5 py-3.5 hover:bg-slate-50 transition flex items-start gap-3 ${isUnread ? "bg-brand-50/45" : "bg-white"}"
+            class="w-full text-left px-5 py-3.5 hover:bg-slate-50 transition flex items-start gap-3 ${isUnread ? "bg-brand-50/50" : "bg-white"}"
           >
             <div class="mt-0.5 relative shrink-0">
               <span class="w-9 h-9 rounded-full flex items-center justify-center border ${st.badge}">
@@ -1552,8 +1725,8 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 mb-0.5">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(n.programId)}</span>
-                <span class="text-[10px] font-medium text-slate-500 truncate">${escapeHtml((n.category || "").replace(/^[AB]\.\s*/, ""))}</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0">${escapeHtml(n.programId)}</span>
+                <span class="text-[10px] font-medium text-slate-500 truncate">${escapeHtml(catDisplay)}</span>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">${getNotifText(n)}</p>
               ${n.note ? `<p class="mt-1.5 text-[11px] text-slate-600 bg-slate-100/80 px-2.5 py-1.5 rounded-xl line-clamp-2">"${escapeHtml(n.note)}"</p>` : ""}
@@ -1721,7 +1894,7 @@
       const wb = XLSX.utils.book_new();
       const ws1 = XLSX.utils.json_to_sheet(rows);
       ws1["!cols"] = [
-        { wch: 5 }, { wch: 10 }, { wch: 22 }, { wch: 36 },
+        { wch: 5 }, { wch: 10 }, { wch: 36 }, { wch: 36 },
         { wch: 26 }, { wch: 44 }, { wch: 16 }, { wch: 38 }, { wch: 14 }, { wch: 24 }
       ];
       const ws2 = XLSX.utils.json_to_sheet(summaryRows);
@@ -1789,17 +1962,17 @@
         head: [["No", "Kode", "Bidang", "Klaster", "Nama Program", "Status", "Catatan", "Waktu Update"]],
         body: tableBody,
         theme: "grid",
-        styles: { fontSize: 7.5, cellPadding: 2.2, valign: "top", textColor: [30, 41, 59] },
+        styles: { fontSize: 7.4, cellPadding: 2.1, valign: "top", textColor: [30, 41, 59] },
         headStyles: { fillColor: [21, 104, 104], textColor: 255, fontStyle: "bold" },
         columnStyles: {
           0: { cellWidth: 9, halign: "center" },
           1: { cellWidth: 16, fontStyle: "bold" },
-          2: { cellWidth: 25 },
-          3: { cellWidth: 42 },
-          4: { cellWidth: 54 },
-          5: { cellWidth: 24, fontStyle: "bold", halign: "center" },
-          6: { cellWidth: 63 },
-          7: { cellWidth: 34 }
+          2: { cellWidth: 34 },
+          3: { cellWidth: 40 },
+          4: { cellWidth: 50 },
+          5: { cellWidth: 23, fontStyle: "bold", halign: "center" },
+          6: { cellWidth: 62 },
+          7: { cellWidth: 33 }
         },
         didParseCell(data) {
           if (data.section === "body" && data.column.index === 5) {
@@ -1920,7 +2093,10 @@
         const active = btn.dataset.cat === state.activeCat;
         const countEl = btn.querySelector(".cat-count");
         if (active) {
-          btn.className = "cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 bg-brand-600 text-white shadow-xs";
+          const activeBg = btn.dataset.cat === "OT"
+            ? "bg-gradient-to-r from-sky-600 to-indigo-600"
+            : "bg-gradient-to-r from-brand-600 to-teal-600";
+          btn.className = `cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 ${activeBg} text-white shadow-sm`;
           countEl.className = "cat-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 text-white";
         } else {
           btn.className = "cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 bg-slate-100/80 text-slate-600 hover:bg-slate-200/70";
@@ -1934,22 +2110,22 @@
       const badgeOT = document.getElementById("pillarActiveOT");
 
       if (state.activeCat === "GTK") {
-        cardGTK.classList.add("border-brand-500", "ring-4", "ring-brand-500/10");
-        cardGTK.classList.remove("border-slate-200/80");
+        cardGTK.classList.add("border-brand-600", "ring-4", "ring-brand-500/15");
+        cardGTK.classList.remove("border-brand-200/70");
         badgeGTK.classList.remove("hidden");
       } else {
-        cardGTK.classList.remove("border-brand-500", "ring-4", "ring-brand-500/10");
-        cardGTK.classList.add("border-slate-200/80");
+        cardGTK.classList.remove("border-brand-600", "ring-4", "ring-brand-500/15");
+        cardGTK.classList.add("border-brand-200/70");
         badgeGTK.classList.add("hidden");
       }
 
       if (state.activeCat === "OT") {
-        cardOT.classList.add("border-sky-500", "ring-4", "ring-sky-500/10");
-        cardOT.classList.remove("border-slate-200/80");
+        cardOT.classList.add("border-sky-600", "ring-4", "ring-sky-500/15");
+        cardOT.classList.remove("border-sky-200/70");
         badgeOT.classList.remove("hidden");
       } else {
-        cardOT.classList.remove("border-sky-500", "ring-4", "ring-sky-500/10");
-        cardOT.classList.add("border-slate-200/80");
+        cardOT.classList.remove("border-sky-600", "ring-4", "ring-sky-500/15");
+        cardOT.classList.add("border-sky-200/70");
         badgeOT.classList.add("hidden");
       }
     }
@@ -1957,8 +2133,10 @@
     function syncStatusPillsUI() {
       document.querySelectorAll(".status-pill").forEach(btn => {
         const active = btn.dataset.status === state.activeStatus;
-        btn.className = `status-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-          active ? "bg-brand-600 text-white shadow-xs" : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70"
+        btn.className = `status-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+          active
+            ? "bg-gradient-to-r from-brand-600 to-teal-600 text-white shadow-xs"
+            : "bg-slate-100/90 text-slate-600 hover:bg-slate-200/80"
         }`;
       });
     }
@@ -2072,13 +2250,14 @@
       }
     });
 
-    // Klik 2 Kartu Pilar Utama
+    // Klik 2 Kartu Bidang Utama
     document.querySelectorAll("[data-pillar]").forEach(card => {
       card.addEventListener("click", () => {
         const target = card.dataset.pillar;
         state.activeCat = state.activeCat === target ? "ALL" : target;
         syncCategoryUI();
         renderPrograms();
+        document.getElementById("daftar-program").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
@@ -2127,14 +2306,11 @@
     });
 
     // Toggle All Clusters
-    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
-      const allClusterIds = [...new Set(PROGRAMS.map(p => p.clusterId))];
-      if (state.collapsedClusters.size < allClusterIds.length) {
-        allClusterIds.forEach(c => state.collapsedClusters.add(c));
-        e.target.textContent = "Buka Semua Klaster";
+    document.getElementById("btnToggleAll").addEventListener("click", () => {
+      if (state.collapsedClusters.size === 0) {
+        ALL_CLUSTER_IDS.forEach(c => state.collapsedClusters.add(c));
       } else {
         state.collapsedClusters.clear();
-        e.target.textContent = "Tutup Semua Klaster";
       }
       renderPrograms();
     });
@@ -2194,6 +2370,7 @@
     // Inisialisasi Tampilan Awal
     applyMediaAssets();
     syncCategoryUI();
+    syncStatusPillsUI();
     renderStats();
     renderPrograms();
   </script>
