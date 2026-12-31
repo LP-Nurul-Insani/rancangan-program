@@ -237,7 +237,7 @@
       </div>
     </section>
 
-    <!-- ===================== REKAP STATUS PENGAJUAN (DITATA ULANG RAPI & BERWARNA) ===================== -->
+    <!-- ===================== REKAP STATUS PENGAJUAN ===================== -->
     <section id="rekap-status" class="bg-white/90 backdrop-blur-md rounded-3xl border border-brand-200/60 overflow-hidden shadow-soft">
       <!-- Header Band Lembut -->
       <div class="px-5 sm:px-7 py-4 sm:py-5 bg-gradient-to-r from-brand-50/90 via-white to-sky-50/80 border-b border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -264,26 +264,21 @@
         </div>
       </div>
 
-      <!-- Konten Grid Seimbang (Kiri Panel Gelap Bergradasi + Kanan 4 Kartu Berwarna) -->
+      <!-- Konten Grid Seimbang -->
       <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-        <!-- Kiri: Panel Diagram Donat Bergradasi (Tinggi Sejajar Kanan, Tanpa Teks Terpotong) -->
+        <!-- Kiri: Panel Diagram Donat Bergradasi -->
         <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0a383a] via-[#125a5e] to-[#134e6f] text-white p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-glow relative overflow-hidden">
           <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-400/15 blur-2xl"></div>
 
           <div class="relative flex flex-col items-center justify-center pt-1">
             <div class="relative w-40 h-40 shrink-0">
               <svg class="w-full h-full -rotate-90 drop-shadow-sm" viewBox="0 0 140 140" aria-label="Diagram Persentase Progres">
-                <!-- Track Lingkaran Dasar -->
                 <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="14" />
-                <!-- Segmen Disetujui (Emerald Cerah) -->
                 <circle id="donutApproved" cx="70" cy="70" r="54" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
-                <!-- Segmen Ditangguhkan (Amber Cerah) -->
                 <circle id="donutDeferred" cx="70" cy="70" r="54" fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
-                <!-- Segmen Ditolak (Rose Cerah) -->
                 <circle id="donutRejected" cx="70" cy="70" r="54" fill="none" stroke="#fb7185" stroke-width="14" stroke-linecap="butt" stroke-dasharray="0 340" stroke-dashoffset="0" class="transition-all duration-700 ease-out" />
               </svg>
-              <!-- Angka Persentase di Tengah Diagram -->
               <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span id="donutPercent" class="text-3xl font-extrabold text-white tracking-tight leading-none">0%</span>
                 <span class="text-[11px] font-semibold text-teal-100/85 mt-1">Terespon</span>
@@ -291,7 +286,7 @@
             </div>
           </div>
 
-          <!-- Legenda Proporsional 2x2 Penuh (Bebas Terpotong) -->
+          <!-- Legenda Proporsional 2x2 -->
           <div class="relative grid grid-cols-2 gap-2.5 text-xs">
             <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
               <div class="flex items-center gap-2">
@@ -327,9 +322,8 @@
           </div>
         </div>
 
-        <!-- Kanan: 4 Kartu Metrik Bergradasi Lembut & Kontras -->
+        <!-- Kanan: 4 Kartu Metrik -->
         <div class="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
-          <!-- Kartu 1: Disetujui -->
           <button type="button" data-quick-status="Disetujui" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 hover:border-emerald-400 hover:shadow-card transition-all flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 w-full">
               <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
@@ -343,7 +337,6 @@
             </div>
           </button>
 
-          <!-- Kartu 2: Ditangguhkan -->
           <button type="button" data-quick-status="Ditangguhkan" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50 via-white to-orange-50/60 hover:border-amber-400 hover:shadow-card transition-all flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 w-full">
               <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
@@ -357,7 +350,6 @@
             </div>
           </button>
 
-          <!-- Kartu 3: Ditolak -->
           <button type="button" data-quick-status="Ditolak" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-rose-200/90 bg-gradient-to-br from-rose-50 via-white to-pink-50/60 hover:border-rose-400 hover:shadow-card transition-all flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 w-full">
               <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
@@ -371,7 +363,6 @@
             </div>
           </button>
 
-          <!-- Kartu 4: Belum Direspon -->
           <button type="button" data-quick-status="Belum Direspon" class="group relative overflow-hidden text-left p-4 sm:p-5 rounded-2xl border border-sky-200/90 bg-gradient-to-br from-slate-100/90 via-white to-sky-50/70 hover:border-sky-400 hover:shadow-card transition-all flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 w-full">
               <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
@@ -388,7 +379,7 @@
       </div>
     </section>
 
-    <!-- ===================== SOROTAN 2 BIDANG UTAMA (SERAGAM & BERWARNA) ===================== -->
+    <!-- ===================== SOROTAN 2 BIDANG UTAMA ===================== -->
     <section class="space-y-3">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-brand-800/80">Dua Bidang Utama Program</h2>
@@ -476,7 +467,7 @@
     <!-- ===================== BAR FILTER & PENCARIAN ===================== -->
     <section id="daftar-program" class="bg-white/92 backdrop-blur-md rounded-3xl border border-brand-200/60 p-4 sm:p-5 shadow-soft space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Tab Kategori (Angka Terpisah di Pill Badge + Diksi Seragam) -->
+        <!-- Tab Kategori -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button type="button" data-cat="ALL" class="cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
@@ -497,12 +488,12 @@
           </button>
         </div>
 
-        <!-- Pencarian -->
+        <!-- Pencarian (termasuk cari berdasarkan nama pemberi respon/unit) -->
         <div class="relative w-full lg:max-w-xs shrink-0">
           <svg class="w-4 h-4 text-brand-600/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <input id="searchInput" type="text" placeholder="Cari program, kode, catatan..." class="w-full pl-10 pr-9 py-2.5 bg-brand-50/50 border border-brand-200/70 rounded-xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 transition" />
+          <input id="searchInput" type="text" placeholder="Cari program, kode, pemberi respon..." class="w-full pl-10 pr-9 py-2.5 bg-brand-50/50 border border-brand-200/70 rounded-xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 transition" />
           <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
@@ -614,10 +605,10 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL RESET TINDAKAN (KONFIRMASI 2 LANGKAH) ===================== -->
+  <!-- ===================== MODAL RESET TINDAKAN (KONFIRMASI 2 LANGKAH + IDENTITAS WAJIB) ===================== -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
-    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between gap-3">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5">
           <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
@@ -635,13 +626,13 @@
       </div>
 
       <!-- Indikator Step Bar -->
-      <div class="px-5 pt-3 flex items-center gap-2">
+      <div class="px-5 pt-3 flex items-center gap-2 shrink-0">
         <div id="resetBar1" class="h-1.5 flex-1 rounded-full bg-rose-500 transition-colors"></div>
         <div id="resetBar2" class="h-1.5 flex-1 rounded-full bg-slate-200 transition-colors"></div>
       </div>
 
       <!-- Langkah 1 -->
-      <div id="resetStep1" class="p-5 space-y-4">
+      <div id="resetStep1" class="p-5 space-y-4 overflow-y-auto">
         <p class="text-xs text-slate-600 leading-relaxed">
           Anda akan mereset status dan catatan pada program berikut sehingga kembali ke status <strong>Belum Direspon</strong>:
         </p>
@@ -652,6 +643,7 @@
             <span id="resetProgStatus" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border"></span>
           </div>
           <p id="resetProgName" class="text-sm font-bold text-slate-900 leading-snug"></p>
+          <p id="resetProgResponder" class="text-[11px] font-semibold text-slate-600"></p>
           <p id="resetProgNote" class="text-xs text-slate-500 italic"></p>
         </div>
 
@@ -665,11 +657,29 @@
         </div>
       </div>
 
-      <!-- Langkah 2 -->
-      <div id="resetStep2" class="hidden p-5 space-y-4">
+      <!-- Langkah 2: Identitas Pelaku Reset (Wajib) + Centang Konfirmasi -->
+      <div id="resetStep2" class="hidden p-5 space-y-4 overflow-y-auto">
         <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 text-xs text-rose-800 leading-relaxed space-y-1">
           <p class="font-bold">Perhatian — Konfirmasi Akhir</p>
           <p>Status, catatan, dan riwayat tersimpan pada kartu program ini akan dibersihkan secara langsung di semua perangkat yang mengakses aplikasi.</p>
+        </div>
+
+        <!-- Identitas Pemberi Aksi Reset (Wajib) -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">Identitas Pemberi Respon</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-700">Wajib</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5" id="resetUnitButtons">
+            <button type="button" data-reset-unit="Yayasan" class="reset-unit-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">Yayasan</button>
+            <button type="button" data-reset-unit="Lembaga" class="reset-unit-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">Lembaga</button>
+            <button type="button" data-reset-unit="Madrasah" class="reset-unit-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">Madrasah</button>
+          </div>
+
+          <select id="resetResponderSelect" disabled class="w-full px-3 py-2.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500/25 focus:border-rose-500 disabled:bg-slate-100 disabled:text-slate-400">
+            <option value="">Pilih unit terlebih dahulu...</option>
+          </select>
         </div>
 
         <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-rose-300 cursor-pointer bg-slate-50/60 transition">
@@ -712,7 +722,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. KONFIGURASI ASET MEDIA (SESUAIKAN NAMA FILE DI REPOSITORI GITHUB ANDA)
+    // 1. KONFIGURASI ASET MEDIA
     // =========================================================================
     const MEDIA_CONFIG = {
       logoUrl: "logo.png",
@@ -756,7 +766,46 @@
     const db = getFirestore(app);
 
     // =========================================================================
-    // 3. MASTER DATA: 63 UNIT PROGRAM (DIKSI SERAGAM)
+    // 3. MASTER DATA: IDENTITAS PEMBERI RESPON (WAJIB)
+    // =========================================================================
+    const UNIT_LIST = ["Yayasan", "Lembaga", "Madrasah"];
+
+    const RESPONDERS = {
+      Yayasan: [
+        { name: "Nurul Atik", role: "Ketua Pembina Yayasan" },
+        { name: "Kusuma Wardana", role: "Ketua Yayasan" }
+      ],
+      Lembaga: [
+        { name: "Muhamad Kholif Suhadha, M.Pd.", role: "Manajer Operasional" },
+        { name: "Aditiyanti, S.Ak.", role: "Manajer Keuangan" },
+        { name: "Arnanda Irawan, S.Pd.", role: "Kadiv. Layanan dan Program" },
+        { name: "Rizki Karisma Ramadhan, A.Md.M.", role: "Kadiv. Sarana dan Prasarana" }
+      ],
+      Madrasah: [
+        { name: "Nur Aini, S.Pd.", role: "Kepala Madrasah" }
+      ]
+    };
+
+    function findResponder(unit, name) {
+      const list = RESPONDERS[unit] || [];
+      return list.find(person => person.name === name) || null;
+    }
+
+    function getUnitBadgeStyle(unit) {
+      switch (unit) {
+        case "Yayasan":
+          return "bg-amber-50 text-amber-800 border-amber-200/90";
+        case "Lembaga":
+          return "bg-brand-50 text-brand-800 border-brand-200/90";
+        case "Madrasah":
+          return "bg-indigo-50 text-indigo-800 border-indigo-200/90";
+        default:
+          return "bg-slate-100 text-slate-600 border-slate-200";
+      }
+    }
+
+    // =========================================================================
+    // 4. MASTER DATA: 63 UNIT PROGRAM
     // =========================================================================
     const CAT_LABELS = {
       GTK: "Program GTK",
@@ -848,7 +897,7 @@
     const DONUT_CIRCUMFERENCE = 2 * Math.PI * 54;
 
     // =========================================================================
-    // 4. STATE APLIKASI & PENYIMPANAN LOKAL PER PERANGKAT
+    // 5. STATE APLIKASI & PENYIMPANAN LOKAL PER PERANGKAT
     // =========================================================================
     const CLIENT_ID = localStorage.getItem("rp_client_id") || (() => {
       const id = "dev_" + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
@@ -856,20 +905,37 @@
       return id;
     })();
 
+    function loadSavedResponder() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("rp_last_responder") || "null");
+        if (raw && raw.unit && raw.name && findResponder(raw.unit, raw.name)) {
+          const valid = findResponder(raw.unit, raw.name);
+          return { unit: raw.unit, name: valid.name, role: valid.role };
+        }
+      } catch (_) {}
+      return { unit: "", name: "", role: "" };
+    }
+
+    function persistLastResponder(unit, name, role) {
+      state.lastResponder = { unit, name, role };
+      localStorage.setItem("rp_last_responder", JSON.stringify(state.lastResponder));
+    }
+
     const state = {
       responses: {},
       notifications: [],
       readIds: new Set(JSON.parse(localStorage.getItem("rp_read_notif_ids") || "[]")),
+      lastResponder: loadSavedResponder(),
       activeCat: "ALL",
       activeStatus: "ALL",
       searchQuery: "",
       notifFilter: "ALL",
-      // Default: tampilan Bento Grid ringkas (tertutup rapi 2 kolom, klik klaster langsung melebar penuh)
       collapsedClusters: new Set(ALL_CLUSTER_IDS),
-      drafts: new Map(),
+      drafts: new Map(), // programId => { status, note, unit, responderName, responderRole, error }
       savingIds: new Set(),
       initialNotifLoaded: false,
-      resetTargetId: null
+      resetTargetId: null,
+      resetIdentity: { unit: "", name: "", role: "" }
     };
 
     function persistReadIds() {
@@ -878,7 +944,7 @@
     }
 
     // =========================================================================
-    // 5. UTILITAS FORMAT TEKS & WAKTU
+    // 6. UTILITAS FORMAT TEKS & WAKTU
     // =========================================================================
     function escapeHtml(str = "") {
       return String(str)
@@ -964,7 +1030,7 @@
     }
 
     // =========================================================================
-    // 6. TOAST POP-UP REAL-TIME
+    // 7. TOAST POP-UP REAL-TIME
     // =========================================================================
     function showToast({ title, message, type = "info", programId = null }) {
       const container = document.getElementById("toastContainer");
@@ -1008,7 +1074,7 @@
     }
 
     // =========================================================================
-    // 7. RENDER REKAP STATISTIK, DIAGRAM DONUT & 2 BIDANG UTAMA
+    // 8. RENDER REKAP STATISTIK, DIAGRAM DONUT & 2 BIDANG UTAMA
     // =========================================================================
     function renderStats() {
       let approved = 0, deferred = 0, rejected = 0;
@@ -1037,7 +1103,6 @@
       document.getElementById("statUnanswered").textContent = unanswered;
       document.getElementById("answeredCount").textContent = answered;
 
-      // Update Diagram Donat SVG Multi-Segmen
       const lenApproved = (approved / total) * DONUT_CIRCUMFERENCE;
       const lenDeferred = (deferred / total) * DONUT_CIRCUMFERENCE;
       const lenRejected = (rejected / total) * DONUT_CIRCUMFERENCE;
@@ -1078,8 +1143,92 @@
     }
 
     // =========================================================================
-    // 8. RENDER KARTU PROGRAM & BENTO GRID KLASTER INTERAKTIF
+    // 9. RENDER KARTU PROGRAM & BENTO GRID KLASTER INTERAKTIF
     // =========================================================================
+    function buildResponderSelectorHTML(programId, draft, isSaving) {
+      const selectedUnit = draft.unit || "";
+      const selectedName = draft.responderName || "";
+      const people = selectedUnit ? (RESPONDERS[selectedUnit] || []) : [];
+
+      const unitButtonsHtml = UNIT_LIST.map(u => {
+        const active = selectedUnit === u;
+        const activeStyle =
+          u === "Yayasan"  ? "bg-amber-500 text-white border-amber-500 shadow-xs" :
+          u === "Lembaga"  ? "bg-brand-600 text-white border-brand-600 shadow-xs" :
+                             "bg-indigo-600 text-white border-indigo-600 shadow-xs";
+        const idleStyle = "bg-white text-slate-600 border-slate-200 hover:border-brand-400 hover:text-brand-700";
+
+        return `
+          <button
+            type="button"
+            data-action="select-unit"
+            data-id="${programId}"
+            data-unit="${u}"
+            ${isSaving ? "disabled" : ""}
+            class="px-2.5 py-2 rounded-xl border text-xs font-bold transition text-center ${active ? activeStyle : idleStyle}"
+          >
+            ${u}
+          </button>
+        `;
+      }).join("");
+
+      const optionsHtml = selectedUnit
+        ? [
+            ...(people.length > 1 ? [`<option value="">-- Pilih Nama (${escapeHtml(selectedUnit)}) --</option>`] : []),
+            ...people.map(person => `
+              <option value="${escapeHtml(person.name)}" ${selectedName === person.name ? "selected" : ""}>
+                ${escapeHtml(person.name)} — ${escapeHtml(person.role)}
+              </option>
+            `)
+          ].join("")
+        : `<option value="">Pilih unit terlebih dahulu...</option>`;
+
+      return `
+        <div class="p-3.5 rounded-2xl bg-white/95 border ${draft.error ? "border-rose-400 ring-2 ring-rose-500/15" : "border-brand-200/80"} space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span class="text-xs font-extrabold text-slate-800">Identitas Pemberi Respon</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200/80">Wajib diisi</span>
+          </div>
+
+          <!-- Langkah 1: Pilih Unit -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold text-slate-500">1. Pilih Unit</p>
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+              ${unitButtonsHtml}
+            </div>
+          </div>
+
+          <!-- Langkah 2: Pilih Nama & Jabatan (Terfilter Sesuai Unit) -->
+          <div class="space-y-1.5">
+            <label for="responder-select-${programId}" class="block text-[11px] font-semibold text-slate-500">
+              2. Pilih Nama &amp; Jabatan ${selectedUnit ? `<span class="text-brand-700 font-bold">(Unit ${escapeHtml(selectedUnit)})</span>` : ""}
+            </label>
+            <select
+              id="responder-select-${programId}"
+              data-action="select-responder"
+              data-id="${programId}"
+              ${(!selectedUnit || isSaving) ? "disabled" : ""}
+              class="w-full px-3 py-2.5 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 disabled:bg-slate-100 disabled:text-slate-400 transition"
+            >
+              ${optionsHtml}
+            </select>
+          </div>
+
+          ${draft.error ? `
+            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
+              <span>${escapeHtml(draft.error)}</span>
+            </p>
+          ` : ""}
+        </div>
+      `;
+    }
+
     function buildProgramCardHTML(p) {
       const saved = state.responses[p.id];
       const draft = state.drafts.get(p.id);
@@ -1115,8 +1264,22 @@
         `;
       }).join("");
 
+      const responderInfoHtml = (!isEditing && saved && saved.responderName) ? `
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-bold ${getUnitBadgeStyle(saved.responderUnit)}">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>${escapeHtml(saved.responderName)}</span>
+          </span>
+          ${saved.responderRole ? `<span class="text-slate-600 font-semibold">${escapeHtml(saved.responderRole)}</span>` : ""}
+          ${saved.responderUnit ? `<span class="text-slate-400">&bull;</span><span class="text-slate-500 font-semibold">Unit ${escapeHtml(saved.responderUnit)}</span>` : ""}
+        </div>
+      ` : "";
+
       const savedNoteHtml = (!isEditing && saved) ? `
         <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+          ${responderInfoHtml}
           <div class="text-xs text-slate-600 leading-relaxed">
             ${saved.note
               ? `<span class="font-bold text-slate-700">Catatan:</span> ${escapeHtml(saved.note)}`
@@ -1144,30 +1307,48 @@
         </div>
       ` : "";
 
+      const isIdentityReady = isEditing && Boolean(draft.unit && draft.responderName);
+
       const editorHtml = isEditing ? `
-        <div class="mt-3.5 pt-3.5 border-t border-brand-100 bg-gradient-to-br from-brand-50/80 to-sky-50/50 -mx-4 -mb-4 px-4 pb-4 rounded-b-2xl space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-1">
-            <label class="text-xs font-bold text-slate-800">
-              Catatan untuk status <span class="text-brand-700 underline">${draft.status}</span> <span class="font-normal text-slate-400">(opsional)</span>
-            </label>
-            ${saved && saved.status !== draft.status ? `
-              <span class="text-[11px] font-bold text-brand-700 bg-white px-2 py-0.5 rounded-md border border-brand-200">Revisi: ${saved.status} &rarr; ${draft.status}</span>
-            ` : ""}
+        <div class="mt-3.5 pt-3.5 border-t border-brand-100 bg-gradient-to-br from-brand-50/80 to-sky-50/50 -mx-4 -mb-4 px-4 pb-4 rounded-b-2xl space-y-3">
+          <!-- Identitas Pemberi Respon (Wajib) -->
+          ${buildResponderSelectorHTML(p.id, draft, isSaving)}
+
+          <!-- Catatan Opsional -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <label class="text-xs font-bold text-slate-800">
+                Catatan untuk status <span class="text-brand-700 underline">${draft.status}</span> <span class="font-normal text-slate-400">(opsional)</span>
+              </label>
+              ${saved && saved.status !== draft.status ? `
+                <span class="text-[11px] font-bold text-brand-700 bg-white px-2 py-0.5 rounded-md border border-brand-200">Revisi: ${saved.status} &rarr; ${draft.status}</span>
+              ` : ""}
+            </div>
+            <textarea
+              data-action="draft-note"
+              data-id="${p.id}"
+              rows="2"
+              placeholder="Tulis catatan, alasan, syarat revisi, atau arahan singkat (boleh dikosongkan)..."
+              class="w-full px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 resize-y"
+            >${escapeHtml(draft.note)}</textarea>
           </div>
-          <textarea
-            data-action="draft-note"
-            data-id="${p.id}"
-            rows="2"
-            placeholder="Tulis catatan, alasan, syarat revisi, atau arahan singkat (boleh dikosongkan)..."
-            class="w-full px-3.5 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 resize-y"
-          >${escapeHtml(draft.note)}</textarea>
-          <div class="flex items-center justify-end gap-2">
-            <button type="button" data-action="cancel-draft" data-id="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition" ${isSaving ? "disabled" : ""}>
-              Batal
-            </button>
-            <button type="button" data-action="save-response" data-id="${p.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white shadow-xs transition disabled:opacity-60" ${isSaving ? "disabled" : ""}>
-              ${isSaving ? "Menyimpan..." : (saved ? "Simpan Perubahan" : "Simpan Respon")}
-            </button>
+
+          <!-- Tombol Aksi Simpan / Batal -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] font-medium ${isIdentityReady ? "text-emerald-700" : "text-slate-500"}">
+              ${isIdentityReady
+                ? `Merespon sebagai <strong>${escapeHtml(draft.responderName)}</strong> (${escapeHtml(draft.responderRole)})`
+                : "Lengkapi unit dan nama pemberi respon untuk menyimpan."
+              }
+            </p>
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <button type="button" data-action="cancel-draft" data-id="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition" ${isSaving ? "disabled" : ""}>
+                Batal
+              </button>
+              <button type="button" data-action="save-response" data-id="${p.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white shadow-xs transition disabled:opacity-50 disabled:cursor-not-allowed" ${isSaving ? "disabled" : ""}>
+                ${isSaving ? "Menyimpan..." : (saved ? "Simpan Perubahan" : "Simpan Respon")}
+              </button>
+            </div>
           </div>
         </div>
       ` : "";
@@ -1222,7 +1403,7 @@
         const st = resp?.status || "Belum Direspon";
         if (state.activeStatus !== "ALL" && st !== state.activeStatus) return false;
         if (q) {
-          const hay = `${p.id} ${p.name} ${p.clusterTitle} ${p.subGroup} ${resp?.note || ""}`.toLowerCase();
+          const hay = `${p.id} ${p.name} ${p.clusterTitle} ${p.subGroup} ${resp?.note || ""} ${resp?.responderName || ""} ${resp?.responderRole || ""} ${resp?.responderUnit || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1241,7 +1422,6 @@
         return;
       }
 
-      // Kelompokkan per Bidang (GTK & OT) -> Klaster
       const domains = [
         { key: "GTK", label: CAT_LABELS.GTK, subtitle: "Pengembangan, penilaian, dan penguatan kapasitas guru & tenaga kependidikan", clusters: new Map() },
         { key: "OT",  label: CAT_LABELS.OT,  subtitle: "Komunikasi, layanan informasi, partisipasi, dan sinergi kelembagaan", clusters: new Map() }
@@ -1287,7 +1467,6 @@
           const pctCluster = Math.round((answeredInCluster / totalInCluster) * 100);
           const isCollapsed = state.collapsedClusters.has(cluster.clusterId) && !autoExpand;
 
-          // Bangun kartu program di dalam klaster saat terbuka
           let innerHtml = "";
           if (!isCollapsed) {
             let lastSub = null;
@@ -1306,7 +1485,6 @@
             }
           }
 
-          // Micro badge status jika sudah ada respon di klaster
           const miniDotsHtml = answeredInCluster > 0 ? `
             <div class="flex flex-wrap items-center gap-1.5 mt-2">
               ${approvedC > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${approvedC} Disetujui</span>` : ""}
@@ -1315,7 +1493,6 @@
             </div>
           ` : "";
 
-          // Jika terbuka -> melebar penuh (md:col-span-2); jika tertutup -> Bento Card rapi 2 kolom!
           cardsHtml += `
             <div class="${isCollapsed ? "md:col-span-1" : "md:col-span-2"} rounded-2xl bg-white border ${
               !isCollapsed
@@ -1330,7 +1507,6 @@
               }">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-start gap-3 min-w-0">
-                    <!-- Shape Nomor Bergradasi Terpisah -->
                     <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 shadow-xs ${
                       !isCollapsed
                         ? (isGTK ? "bg-gradient-to-br from-brand-600 to-emerald-600 text-white" : "bg-gradient-to-br from-sky-600 to-indigo-600 text-white")
@@ -1349,7 +1525,6 @@
                     </div>
                   </div>
 
-                  <!-- Pill Jumlah + Ikon Buka/Tutup -->
                   <div class="flex items-center gap-1.5 shrink-0">
                     <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
                       answeredInCluster === totalInCluster
@@ -1370,7 +1545,6 @@
                   </div>
                 </div>
 
-                <!-- Mini Progress Bar per Klaster -->
                 <div class="mt-3 flex items-center gap-2.5">
                   <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full rounded-full transition-all duration-500 ${isGTK ? "bg-gradient-to-r from-brand-500 to-emerald-500" : "bg-gradient-to-r from-sky-500 to-indigo-500"}" style="width: ${pctCluster}%"></div>
@@ -1390,14 +1564,12 @@
           `;
         }
 
-        // Bungkus tiap Bidang Besar dalam Frame Berwarna Lembut & Header Gradien Hidup
         html += `
           <div class="rounded-3xl border overflow-hidden shadow-soft ${
             isGTK
               ? "bg-gradient-to-b from-brand-50/85 via-white/75 to-emerald-50/50 border-brand-200/75"
               : "bg-gradient-to-b from-sky-50/85 via-white/75 to-indigo-50/50 border-sky-200/75"
           }">
-            <!-- Banner Header Bidang -->
             <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-white ${
               isGTK
                 ? "bg-gradient-to-r from-[#0d4d4f] via-[#156868] to-[#117a6b]"
@@ -1420,7 +1592,6 @@
               </div>
             </div>
 
-            <!-- Grid Bento 2 Kolom Klaster -->
             <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
               ${cardsHtml}
             </div>
@@ -1433,12 +1604,26 @@
     }
 
     // =========================================================================
-    // 9. SIMPAN & RESET RESPON KE FIRESTORE + KIRIM NOTIFIKASI REAL-TIME
+    // 10. SIMPAN & RESET RESPON KE FIRESTORE + KIRIM NOTIFIKASI REAL-TIME
     // =========================================================================
     async function saveProgramResponse(programId) {
       const draft = state.drafts.get(programId);
       const prog = PROGRAM_MAP.get(programId);
       if (!draft || !prog || state.savingIds.has(programId)) return;
+
+      // Validasi Wajib Identitas Pemberi Respon
+      const validPerson = findResponder(draft.unit, draft.responderName);
+      if (!draft.unit || !validPerson) {
+        draft.error = !draft.unit
+          ? "Wajib memilih Unit (Yayasan / Lembaga / Madrasah) terlebih dahulu."
+          : "Wajib memilih Nama Pemberi Respon terlebih dahulu.";
+        updateSingleCard(programId);
+        return;
+      }
+
+      draft.error = "";
+      draft.responderRole = validPerson.role;
+      persistLastResponder(draft.unit, validPerson.name, validPerson.role);
 
       state.savingIds.add(programId);
       updateSingleCard(programId);
@@ -1459,6 +1644,9 @@
         status: newStatus,
         prevStatus: prevStatus,
         note: newNote,
+        responderUnit: draft.unit,
+        responderName: validPerson.name,
+        responderRole: validPerson.role,
         timestampMs: nowMs
       };
       const updatedHistory = [newHistoryEntry, ...prevHistory].slice(0, 30);
@@ -1471,6 +1659,9 @@
           clusterName: prog.clusterTitle,
           status: newStatus,
           note: newNote,
+          responderUnit: draft.unit,
+          responderName: validPerson.name,
+          responderRole: validPerson.role,
           updatedAt: serverTimestamp(),
           updatedAtMs: nowMs,
           revisionCount: newRevisionCount,
@@ -1485,6 +1676,9 @@
           status: newStatus,
           prevStatus: prevStatus,
           note: newNote,
+          responderUnit: draft.unit,
+          responderName: validPerson.name,
+          responderRole: validPerson.role,
           isRevision: statusChanged,
           noteOnlyUpdate: isRevision && !statusChanged,
           isReset: false,
@@ -1498,7 +1692,7 @@
 
         showToast({
           title: statusChanged ? "Revisi Status Tersimpan" : "Respon Tersimpan",
-          message: `${prog.id} • ${prog.name} (${newStatus})`,
+          message: `${prog.id} • ${prog.name} (${newStatus}) oleh ${validPerson.name}`,
           type: newStatus
         });
       } catch (err) {
@@ -1517,10 +1711,12 @@
       const programId = state.resetTargetId;
       const prog = PROGRAM_MAP.get(programId);
       const prev = state.responses[programId];
-      if (!prog || !prev) {
-        closeResetModal();
+      const validPerson = findResponder(state.resetIdentity.unit, state.resetIdentity.name);
+      if (!prog || !prev || !validPerson) {
         return;
       }
+
+      persistLastResponder(state.resetIdentity.unit, validPerson.name, validPerson.role);
 
       const btn = document.getElementById("btnExecuteReset");
       btn.disabled = true;
@@ -1537,6 +1733,9 @@
           status: "Direset",
           prevStatus: prev.status,
           note: "",
+          responderUnit: state.resetIdentity.unit,
+          responderName: validPerson.name,
+          responderRole: validPerson.role,
           isRevision: false,
           noteOnlyUpdate: false,
           isReset: true,
@@ -1549,12 +1748,12 @@
         closeResetModal();
         showToast({
           title: "Tindakan Berhasil Direset",
-          message: `${prog.id} • ${prog.name} dikembalikan ke Belum Direspon`,
+          message: `${prog.id} • ${prog.name} direset oleh ${validPerson.name}`,
           type: "Direset"
         });
       } catch (err) {
         console.error("Gagal mereset di Firestore:", err);
-        btn.disabled = false;
+        syncResetExecuteButton();
         btn.textContent = "Ya, Reset Tindakan";
         showToast({
           title: "Gagal Mereset",
@@ -1565,14 +1764,57 @@
     }
 
     // =========================================================================
-    // 10. MODAL RESET TINDAKAN (2 LANGKAH)
+    // 11. MODAL RESET TINDAKAN (2 LANGKAH + IDENTITAS WAJIB)
     // =========================================================================
+    function syncResetIdentityUI() {
+      const unit = state.resetIdentity.unit;
+      const name = state.resetIdentity.name;
+
+      document.querySelectorAll(".reset-unit-btn").forEach(btn => {
+        const u = btn.dataset.resetUnit;
+        const active = u === unit;
+        const activeStyle =
+          u === "Yayasan"  ? "bg-amber-500 text-white border-amber-500 shadow-xs" :
+          u === "Lembaga"  ? "bg-brand-600 text-white border-brand-600 shadow-xs" :
+                             "bg-indigo-600 text-white border-indigo-600 shadow-xs";
+        btn.className = `reset-unit-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition ${
+          active ? activeStyle : "bg-white text-slate-600 border-slate-200 hover:border-rose-300"
+        }`;
+      });
+
+      const selectEl = document.getElementById("resetResponderSelect");
+      if (!unit) {
+        selectEl.disabled = true;
+        selectEl.innerHTML = `<option value="">Pilih unit terlebih dahulu...</option>`;
+      } else {
+        const people = RESPONDERS[unit] || [];
+        selectEl.disabled = false;
+        selectEl.innerHTML = [
+          ...(people.length > 1 ? [`<option value="">-- Pilih Nama (${escapeHtml(unit)}) --</option>`] : []),
+          ...people.map(p => `
+            <option value="${escapeHtml(p.name)}" ${p.name === name ? "selected" : ""}>
+              ${escapeHtml(p.name)} — ${escapeHtml(p.role)}
+            </option>
+          `)
+        ].join("");
+      }
+
+      syncResetExecuteButton();
+    }
+
+    function syncResetExecuteButton() {
+      const checked = document.getElementById("resetConfirmCheckbox").checked;
+      const validPerson = findResponder(state.resetIdentity.unit, state.resetIdentity.name);
+      document.getElementById("btnExecuteReset").disabled = !(checked && validPerson);
+    }
+
     function openResetModal(programId) {
       const prog = PROGRAM_MAP.get(programId);
       const resp = state.responses[programId];
       if (!prog || !resp) return;
 
       state.resetTargetId = programId;
+      state.resetIdentity = { ...state.lastResponder };
       const st = getStatusStyle(resp.status);
 
       document.getElementById("resetProgCode").textContent = `${prog.id} • ${prog.catLabel}`;
@@ -1581,12 +1823,20 @@
       statusBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.badge}`;
 
       document.getElementById("resetProgName").textContent = prog.name;
+      const respText = resp.responderName
+        ? `Direspon oleh: ${resp.responderName}${resp.responderRole ? ` (${resp.responderRole})` : ""}${resp.responderUnit ? ` — ${resp.responderUnit}` : ""}`
+        : "";
+      const respEl = document.getElementById("resetProgResponder");
+      respEl.textContent = respText;
+      respEl.classList.toggle("hidden", !respText);
+
       document.getElementById("resetProgNote").textContent = resp.note
         ? `Catatan saat ini: "${resp.note}"`
         : "Tidak ada catatan tersimpan.";
       document.getElementById("resetConfirmProgName").textContent = `"${prog.name}"`;
 
       setResetStep(1);
+      syncResetIdentityUI();
       const modal = document.getElementById("resetModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1614,8 +1864,8 @@
         label.textContent = "Konfirmasi Langkah 2 dari 2";
         bar2.className = "h-1.5 flex-1 rounded-full bg-rose-500 transition-colors";
         checkbox.checked = false;
-        btnExec.disabled = true;
         btnExec.textContent = "Ya, Reset Tindakan";
+        syncResetIdentityUI();
       }
     }
 
@@ -1627,19 +1877,23 @@
     }
 
     // =========================================================================
-    // 11. RENDER NOTIFIKASI LONCENG
+    // 12. RENDER NOTIFIKASI LONCENG
     // =========================================================================
     function getNotifText(n) {
+      const actorPrefix = n.responderName
+        ? `<strong>${escapeHtml(n.responderName)}</strong>${n.responderRole ? ` <span class="text-slate-500">(${escapeHtml(n.responderRole)})</span>` : ""} `
+        : "";
+
       if (n.isReset || n.status === "Direset") {
-        return `Tindakan pada program <strong>${escapeHtml(n.programName)}</strong> telah direset${n.prevStatus ? ` (sebelumnya: <strong>${escapeHtml(n.prevStatus)}</strong>)` : ""}`;
+        return `${actorPrefix ? `${actorPrefix}mereset` : "Tindakan pada"} program <strong>${escapeHtml(n.programName)}</strong>${!actorPrefix ? " telah direset" : ""}${n.prevStatus ? ` (sebelumnya: <strong>${escapeHtml(n.prevStatus)}</strong>)` : ""}`;
       }
       if (n.isRevision && n.prevStatus) {
-        return `Program <strong>${escapeHtml(n.programName)}</strong> direvisi dari <strong>${escapeHtml(n.prevStatus)}</strong> menjadi <strong>${escapeHtml(n.status)}</strong>`;
+        return `${actorPrefix ? `${actorPrefix}merevisi` : "Program"} ${actorPrefix ? "program " : ""}<strong>${escapeHtml(n.programName)}</strong>${!actorPrefix ? " direvisi" : ""} dari <strong>${escapeHtml(n.prevStatus)}</strong> menjadi <strong>${escapeHtml(n.status)}</strong>`;
       }
       if (n.noteOnlyUpdate) {
-        return `Catatan pada program <strong>${escapeHtml(n.programName)}</strong> diperbarui (<strong>${escapeHtml(n.status)}</strong>)`;
+        return `${actorPrefix ? `${actorPrefix}memperbarui catatan pada` : "Catatan pada"} program <strong>${escapeHtml(n.programName)}</strong>${!actorPrefix ? " diperbarui" : ""} (<strong>${escapeHtml(n.status)}</strong>)`;
       }
-      return `Program <strong>${escapeHtml(n.programName)}</strong> telah diberikan respon (<strong>${escapeHtml(n.status)}</strong>)`;
+      return `${actorPrefix ? `${actorPrefix}memberikan respon` : "Program"} ${actorPrefix ? `(<strong>${escapeHtml(n.status)}</strong>) pada program <strong>${escapeHtml(n.programName)}</strong>` : `<strong>${escapeHtml(n.programName)}</strong> telah diberikan respon (<strong>${escapeHtml(n.status)}</strong>)`}`;
     }
 
     function renderNotifications() {
@@ -1694,8 +1948,9 @@
               ${isUnread ? `<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>` : ""}
             </div>
             <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-1.5 mb-0.5">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                 <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0">${escapeHtml(n.programId)}</span>
+                ${n.responderUnit ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${getUnitBadgeStyle(n.responderUnit)} shrink-0">${escapeHtml(n.responderUnit)}</span>` : ""}
                 <span class="text-[10px] font-medium text-slate-500 truncate">${escapeHtml(catDisplay)}</span>
               </div>
               <p class="text-xs text-slate-800 leading-relaxed">${getNotifText(n)}</p>
@@ -1771,7 +2026,7 @@
     }
 
     // =========================================================================
-    // 12. MODAL RIWAYAT PERUBAHAN
+    // 13. MODAL RIWAYAT PERUBAHAN
     // =========================================================================
     function openHistoryModal(programId) {
       const prog = PROGRAM_MAP.get(programId);
@@ -1801,6 +2056,13 @@
                 </div>
                 <span class="text-[11px] text-slate-500">${formatFullDateTime(h.timestampMs)}</span>
               </div>
+              ${h.responderName ? `
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span class="font-bold text-slate-800">${escapeHtml(h.responderName)}</span>
+                  ${h.responderRole ? `<span class="text-slate-500">&bull; ${escapeHtml(h.responderRole)}</span>` : ""}
+                  ${h.responderUnit ? `<span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${getUnitBadgeStyle(h.responderUnit)}">${escapeHtml(h.responderUnit)}</span>` : ""}
+                </div>
+              ` : ""}
               <p class="mt-1.5 text-xs ${h.note ? "text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100" : "text-slate-400 italic"}">
                 ${h.note ? escapeHtml(h.note) : "Tanpa catatan tambahan"}
               </p>
@@ -1821,7 +2083,7 @@
     }
 
     // =========================================================================
-    // 13. EKSPOR EXCEL (.XLSX) & PDF (A4)
+    // 14. EKSPOR EXCEL (.XLSX) & PDF (A4) — TERMASUK IDENTITAS PEMBERI RESPON
     // =========================================================================
     function exportToExcel() {
       if (typeof XLSX === "undefined") {
@@ -1839,6 +2101,9 @@
           "Sub-Kelompok": p.subGroup || "-",
           "Nama Program": p.name,
           "Status Respon": r?.status || "Belum Direspon",
+          "Unit Pemberi Respon": r?.responderUnit || "-",
+          "Nama Pemberi Respon": r?.responderName || "-",
+          "Jabatan": r?.responderRole || "-",
           "Catatan": r?.note || "-",
           "Jumlah Revisi": r?.revisionCount || 0,
           "Waktu Update Terakhir": r?.updatedAtMs ? formatFullDateTime(r.updatedAtMs) : "-"
@@ -1864,8 +2129,9 @@
       const wb = XLSX.utils.book_new();
       const ws1 = XLSX.utils.json_to_sheet(rows);
       ws1["!cols"] = [
-        { wch: 5 }, { wch: 10 }, { wch: 36 }, { wch: 36 },
-        { wch: 26 }, { wch: 44 }, { wch: 16 }, { wch: 38 }, { wch: 14 }, { wch: 24 }
+        { wch: 5 }, { wch: 10 }, { wch: 36 }, { wch: 34 },
+        { wch: 24 }, { wch: 42 }, { wch: 15 }, { wch: 18 },
+        { wch: 30 }, { wch: 28 }, { wch: 36 }, { wch: 13 }, { wch: 24 }
       ];
       const ws2 = XLSX.utils.json_to_sheet(summaryRows);
       ws2["!cols"] = [{ wch: 24 }, { wch: 40 }];
@@ -1895,6 +2161,10 @@
         else if (st === "Ditangguhkan") deferred++;
         else if (st === "Ditolak") rejected++;
 
+        const responderCell = r?.responderName
+          ? `${r.responderName}\n${r.responderRole || "-"}${r.responderUnit ? ` (${r.responderUnit})` : ""}`
+          : "-";
+
         return [
           i + 1,
           p.id,
@@ -1902,6 +2172,7 @@
           p.clusterTitle,
           p.subGroup ? `${p.name}\n(${p.subGroup})` : p.name,
           st,
+          responderCell,
           r?.note || "-",
           r?.updatedAtMs ? formatFullDateTime(r.updatedAtMs) : "-"
         ];
@@ -1929,20 +2200,21 @@
 
       docPdf.autoTable({
         startY: 30,
-        head: [["No", "Kode", "Bidang", "Klaster", "Nama Program", "Status", "Catatan", "Waktu Update"]],
+        head: [["No", "Kode", "Bidang", "Klaster", "Nama Program", "Status", "Pemberi Respon", "Catatan", "Waktu Update"]],
         body: tableBody,
         theme: "grid",
-        styles: { fontSize: 7.4, cellPadding: 2.1, valign: "top", textColor: [30, 41, 59] },
+        styles: { fontSize: 7.0, cellPadding: 2.0, valign: "top", textColor: [30, 41, 59] },
         headStyles: { fillColor: [21, 104, 104], textColor: 255, fontStyle: "bold" },
         columnStyles: {
-          0: { cellWidth: 9, halign: "center" },
-          1: { cellWidth: 16, fontStyle: "bold" },
-          2: { cellWidth: 34 },
-          3: { cellWidth: 40 },
-          4: { cellWidth: 50 },
-          5: { cellWidth: 23, fontStyle: "bold", halign: "center" },
-          6: { cellWidth: 62 },
-          7: { cellWidth: 33 }
+          0: { cellWidth: 8, halign: "center" },
+          1: { cellWidth: 15, fontStyle: "bold" },
+          2: { cellWidth: 28 },
+          3: { cellWidth: 34 },
+          4: { cellWidth: 44 },
+          5: { cellWidth: 21, fontStyle: "bold", halign: "center" },
+          6: { cellWidth: 40 },
+          7: { cellWidth: 48 },
+          8: { cellWidth: 30 }
         },
         didParseCell(data) {
           if (data.section === "body" && data.column.index === 5) {
@@ -1961,7 +2233,7 @@
     }
 
     // =========================================================================
-    // 14. LISTENER REAL-TIME FIRESTORE
+    // 15. LISTENER REAL-TIME FIRESTORE
     // =========================================================================
     onSnapshot(
       collection(db, "programs"),
@@ -1973,6 +2245,9 @@
           nextMap[d.id] = {
             status: data.status,
             note: data.note || "",
+            responderUnit: data.responderUnit || "",
+            responderName: data.responderName || "",
+            responderRole: data.responderRole || "",
             updatedAtMs: serverMs,
             revisionCount: data.revisionCount || 0,
             history: Array.isArray(data.history) ? data.history : []
@@ -1981,12 +2256,11 @@
         state.responses = nextMap;
         renderStats();
 
-        const activeEl = document.activeElement;
-        const isTypingNote = activeEl && activeEl.dataset?.action === "draft-note";
-        if (isTypingNote) {
-          const editingId = activeEl.dataset.id;
+        // Jika pengguna sedang mengisi form/editor pada salah satu kartu,
+        // perbarui hanya kartu lain yang berubah agar pilihan/ketikan tidak terganggu.
+        if (state.drafts.size > 0) {
           snapshot.docChanges().forEach(ch => {
-            if (ch.doc.id !== editingId) updateSingleCard(ch.doc.id);
+            if (!state.drafts.has(ch.doc.id)) updateSingleCard(ch.doc.id);
           });
         } else {
           renderPrograms();
@@ -2021,12 +2295,23 @@
             if (change.type === "added") {
               const data = change.doc.data();
               if (data.clientId !== CLIENT_ID) {
-                let msg = `Program "${data.programName}" telah diberikan respon (${data.status}) • Baru saja`;
+                const actor = data.responderName
+                  ? `${data.responderName}${data.responderUnit ? ` (${data.responderUnit})` : ""}`
+                  : "";
+                let msg = actor
+                  ? `${actor} memberi respon (${data.status}) pada "${data.programName}" • Baru saja`
+                  : `Program "${data.programName}" telah diberikan respon (${data.status}) • Baru saja`;
+
                 if (data.isReset || data.status === "Direset") {
-                  msg = `Tindakan pada program "${data.programName}" telah direset • Baru saja`;
+                  msg = actor
+                    ? `${actor} mereset tindakan pada "${data.programName}" • Baru saja`
+                    : `Tindakan pada program "${data.programName}" telah direset • Baru saja`;
                 } else if (data.isRevision && data.prevStatus) {
-                  msg = `Program "${data.programName}" direvisi: ${data.prevStatus} → ${data.status} • Baru saja`;
+                  msg = actor
+                    ? `${actor} merevisi "${data.programName}": ${data.prevStatus} → ${data.status} • Baru saja`
+                    : `Program "${data.programName}" direvisi: ${data.prevStatus} → ${data.status} • Baru saja`;
                 }
+
                 showToast({
                   title: "Pemberitahuan Baru",
                   message: msg,
@@ -2049,14 +2334,13 @@
 
     setInterval(() => {
       renderNotifications();
-      const activeEl = document.activeElement;
-      if (!(activeEl && activeEl.dataset?.action === "draft-note")) {
+      if (state.drafts.size === 0) {
         renderPrograms();
       }
     }, 30000);
 
     // =========================================================================
-    // 15. EVENT HANDLERS UI
+    // 16. EVENT HANDLERS UI
     // =========================================================================
     function syncCategoryUI() {
       document.querySelectorAll(".cat-tab").forEach(btn => {
@@ -2170,18 +2454,51 @@
         const saved = state.responses[id];
         state.drafts.set(id, {
           status: chosen,
-          note: existingDraft ? existingDraft.note : (saved?.note || "")
+          note: existingDraft ? existingDraft.note : (saved?.note || ""),
+          unit: existingDraft ? existingDraft.unit : state.lastResponder.unit,
+          responderName: existingDraft ? existingDraft.responderName : state.lastResponder.name,
+          responderRole: existingDraft ? existingDraft.responderRole : state.lastResponder.role,
+          error: ""
         });
         updateSingleCard(id);
-        const ta = document.querySelector(`textarea[data-id="${id}"]`);
-        if (ta) ta.focus();
+        return;
+      }
+
+      if (action === "select-unit") {
+        const chosenUnit = btn.dataset.unit;
+        const draft = state.drafts.get(id);
+        if (!draft) return;
+
+        const people = RESPONDERS[chosenUnit] || [];
+        draft.unit = chosenUnit;
+        draft.error = "";
+
+        if (people.length === 1) {
+          draft.responderName = people[0].name;
+          draft.responderRole = people[0].role;
+        } else {
+          // Reset nama jika berpindah ke unit berbeda agar pilihan selalu sesuai unit terpilih
+          const stillValid = findResponder(chosenUnit, draft.responderName);
+          if (!stillValid) {
+            draft.responderName = "";
+            draft.responderRole = "";
+          }
+        }
+        updateSingleCard(id);
         return;
       }
 
       if (action === "edit-note") {
         const saved = state.responses[id];
         if (!saved) return;
-        state.drafts.set(id, { status: saved.status, note: saved.note || "" });
+        state.drafts.set(id, {
+          status: saved.status,
+          note: saved.note || "",
+          unit: state.lastResponder.unit || saved.responderUnit || "",
+          responderName: state.lastResponder.name || saved.responderName || "",
+          responderRole: state.lastResponder.role || saved.responderRole || "",
+          error: ""
+        });
         updateSingleCard(id);
         const ta = document.querySelector(`textarea[data-id="${id}"]`);
         if (ta) {
@@ -2212,6 +2529,21 @@
       }
     });
 
+    // Event change untuk dropdown Nama Pemberi Respon
+    document.getElementById("programContainer").addEventListener("change", (e) => {
+      if (e.target.dataset?.action === "select-responder") {
+        const id = e.target.dataset.id;
+        const draft = state.drafts.get(id);
+        if (!draft) return;
+        const person = findResponder(draft.unit, e.target.value);
+        draft.responderName = person ? person.name : "";
+        draft.responderRole = person ? person.role : "";
+        draft.error = "";
+        updateSingleCard(id);
+      }
+    });
+
+    // Event input untuk Catatan Opsional
     document.getElementById("programContainer").addEventListener("input", (e) => {
       if (e.target.dataset?.action === "draft-note") {
         const id = e.target.dataset.id;
@@ -2324,7 +2656,7 @@
       if (e.target.id === "historyModal") closeHistoryModal();
     });
 
-    // Reset Modal Events (2 Langkah)
+    // Reset Modal Events (2 Langkah + Identitas Wajib)
     document.getElementById("btnCloseReset").addEventListener("click", closeResetModal);
     document.getElementById("btnCancelReset1").addEventListener("click", closeResetModal);
     document.getElementById("resetModal").addEventListener("click", (e) => {
@@ -2332,9 +2664,34 @@
     });
     document.getElementById("btnNextResetStep").addEventListener("click", () => setResetStep(2));
     document.getElementById("btnBackResetStep").addEventListener("click", () => setResetStep(1));
-    document.getElementById("resetConfirmCheckbox").addEventListener("change", (e) => {
-      document.getElementById("btnExecuteReset").disabled = !e.target.checked;
+
+    document.querySelectorAll(".reset-unit-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosenUnit = btn.dataset.resetUnit;
+        const people = RESPONDERS[chosenUnit] || [];
+        state.resetIdentity.unit = chosenUnit;
+        if (people.length === 1) {
+          state.resetIdentity.name = people[0].name;
+          state.resetIdentity.role = people[0].role;
+        } else {
+          const stillValid = findResponder(chosenUnit, state.resetIdentity.name);
+          if (!stillValid) {
+            state.resetIdentity.name = "";
+            state.resetIdentity.role = "";
+          }
+        }
+        syncResetIdentityUI();
+      });
     });
+
+    document.getElementById("resetResponderSelect").addEventListener("change", (e) => {
+      const person = findResponder(state.resetIdentity.unit, e.target.value);
+      state.resetIdentity.name = person ? person.name : "";
+      state.resetIdentity.role = person ? person.role : "";
+      syncResetExecuteButton();
+    });
+
+    document.getElementById("resetConfirmCheckbox").addEventListener("change", syncResetExecuteButton);
     document.getElementById("btnExecuteReset").addEventListener("click", executeResetResponse);
 
     // Inisialisasi Tampilan Awal
